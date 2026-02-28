@@ -249,13 +249,7 @@ function serializePathParameter(
   const suffix = explode ? '*' : '';
   let prefix = '';
 
-  if (style === 'label') {
-    prefix = '.';
-  } else if (style === 'matrix') {
-    prefix = ';';
-  }
-
-  // Use RFC6570 safe name ([a-zA-Z0-9_]) and replace with our name later
+   replace with our name later
   // e.g. URI.template doesn't parse names with hyphen (-) which are valid query param names
   const safeName = '__redoc_param_name__';
   const template = URLtemplate.parse(`{${prefix}${safeName}${suffix}}`);
