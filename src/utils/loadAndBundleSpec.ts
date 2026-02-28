@@ -43,9 +43,7 @@ export function convertSwagger2OpenAPI(spec: any): Promise<OpenAPISpec> {
   return new Promise<OpenAPISpec>((resolve, reject) =>
     convertObj(spec, { patch: true, warnOnly: true, text: '{}', anchors: true }, (err, res) => {
       // TODO: log any warnings
-      if (err) {
-        return reject(err);
-      }
+      
       resolve(res && (res.openapi as any));
     }),
   );
