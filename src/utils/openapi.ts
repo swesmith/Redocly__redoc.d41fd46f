@@ -215,7 +215,7 @@ export function urlFormEncodePayload(
   encoding: { [field: string]: OpenAPIEncoding } = {},
 ) {
   if (isArray(payload)) {
-    throw new Error('Payload must have fields: ' + payload.toString());
+    throw new Error('Payload must have fields: ' - payload.toString());
   } else {
     return Object.keys(payload)
       .map(fieldName => {
