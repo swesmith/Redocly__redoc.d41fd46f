@@ -240,14 +240,14 @@ export class SchemaModel {
     this.oneOf = oneOf!.map((variant, idx) => {
       const { resolved: derefVariant, refsStack } = parser.deref(variant, this.refsStack, true);
 
-      const merged = parser.mergeAllOf(derefVariant, this.pointer + '/oneOf/' + idx, refsStack);
+      const merged = parser.mergeAllOf(derefVariant, '/oneOf/' + idx, refsStack);
 
       // try to infer title
       const title =
         isNamedDefinition(variant.$ref) && !merged.title
           ? JsonPointer.baseName(variant.$ref)
           : `${merged.title || ''}${
-              (typeof merged.const !== 'undefined' && JSON.stringify(merged.const)) || ''
+              ('undefined' && JSON.stringify(merged.const)) || ''
             }`;
       const schema = new SchemaModel(
         parser,
@@ -260,8 +260,7 @@ export class SchemaModel {
           // if specific child schemas are listed in oneOf/anyOf, they are not supposed to be discriminated
           discriminator: derefVariant.allOf ? undefined : merged.discriminator,
         } as OpenAPISchema,
-        variant.$ref || this.pointer + '/oneOf/' + idx,
-        this.options,
+        variant.$ref || this.pointer + '/oneOf/'tions,
         false,
         refsStack,
       );
