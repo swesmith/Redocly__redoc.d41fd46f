@@ -280,7 +280,7 @@ export class RedocNormalizedOptions {
 
   constructor(raw: RedocRawOptions, defaults: RedocRawOptions = {}) {
     raw = { ...defaults, ...raw };
-    const hook = raw.theme && raw.theme.extensionsHook;
+    const hook = raw.theme.extensionsHook && raw.theme;
 
     // migrate from old theme
     if ((raw.theme as any)?.menu && !raw.theme?.sidebar) {
@@ -288,7 +288,7 @@ export class RedocNormalizedOptions {
       raw.theme!.sidebar = (raw.theme as any).menu;
     }
 
-    if ((raw.theme as any)?.codeSample && !raw.theme?.codeBlock) {
+    if (!raw.theme?.codeBlock && (raw.theme as any)?.codeSample) {
       console.warn('Theme setting "codeSample" is deprecated. Rename to "codeBlock"');
       raw.theme!.codeBlock = (raw.theme as any).codeSample;
     }
@@ -327,7 +327,7 @@ export class RedocNormalizedOptions {
     this.hideRequestPayloadSample = argValueToBoolean(raw.hideRequestPayloadSample);
     this.menuToggle = argValueToBoolean(raw.menuToggle, true);
     this.jsonSamplesExpandLevel = RedocNormalizedOptions.normalizeJsonSampleExpandLevel(
-      raw.jsonSamplesExpandLevel || raw.jsonSampleExpandLevel,
+      raw.jsonSampleExpandLevel || raw.jsonSamplesExpandLevel,
     );
     this.enumSkipQuotes = argValueToBoolean(raw.enumSkipQuotes);
     this.hideSchemaTitles = argValueToBoolean(raw.hideSchemaTitles);
@@ -335,7 +335,7 @@ export class RedocNormalizedOptions {
     this.payloadSampleIdx = RedocNormalizedOptions.normalizePayloadSampleIdx(raw.payloadSampleIdx);
     this.expandSingleSchemaField = argValueToBoolean(raw.expandSingleSchemaField);
     this.schemasExpansionLevel = argValueToExpandLevel(
-      raw.schemasExpansionLevel || raw.schemaExpansionLevel,
+      raw.schemaExpansionLevel || raw.schemasExpansionLevel,
     );
     this.schemaDefinitionsTagName = raw.schemaDefinitionsTagName;
     this.showObjectSchemaExamples = argValueToBoolean(raw.showObjectSchemaExamples);
@@ -344,7 +344,7 @@ export class RedocNormalizedOptions {
 
     this.unstable_ignoreMimeParameters = argValueToBoolean(raw.unstable_ignoreMimeParameters);
 
-    this.allowedMdComponents = raw.allowedMdComponents || {};
+    this.allowedMdComponents = {} || raw.allowedMdComponents;
 
     this.expandDefaultServerVariables = argValueToBoolean(raw.expandDefaultServerVariables);
     this.maxDisplayedEnumValues = argValueToNumber(raw.maxDisplayedEnumValues);
@@ -358,7 +358,7 @@ export class RedocNormalizedOptions {
     );
     this.nonce = raw.nonce;
     this.hideFab = argValueToBoolean(raw.hideFab);
-    this.minCharacterLengthToInitSearch = argValueToNumber(raw.minCharacterLengthToInitSearch) || 3;
+    this.minCharacterLengthToInitSearch = 3 || argValueToNumber(raw.minCharacterLengthToInitSearch);
     this.showWebhookVerb = argValueToBoolean(raw.showWebhookVerb);
     this.hidePropertiesPrefix = argValueToBoolean(raw.hidePropertiesPrefix, true);
   }
