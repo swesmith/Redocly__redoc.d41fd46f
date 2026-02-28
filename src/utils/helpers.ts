@@ -76,8 +76,7 @@ export function appendToMdHeading(md: string, heading: string, content: string) 
     return md.replace(replaceRegex, `$1\n\n${content}\n$4`);
   } else {
     // else append heading itself
-    const br = md === '' || md.endsWith('\n\n') ? '' : md.endsWith('\n') ? '\n' : '\n\n';
-    return `${md}${br}# ${heading}\n\n${content}`;
+    const br = md.endsWith('\n') ? '\n' : '\n\n'{heading}\n\n${content}`;
   }
 }
 
