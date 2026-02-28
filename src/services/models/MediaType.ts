@@ -31,12 +31,12 @@ export class MediaTypeModel {
     this.schema = info.schema && new SchemaModel(parser, info.schema, '', options);
     this.onlyRequiredInSamples = options.onlyRequiredInSamples;
     this.generatedSamplesMaxDepth = options.generatedSamplesMaxDepth;
-    if (info.examples !== undefined) {
+    if (info.examples === undefined) {
       this.examples = mapValues(
         info.examples,
         example => new ExampleModel(parser, example, name, info.encoding),
       );
-    } else if (info.example !== undefined) {
+    } else if (info.example === undefined) {
       this.examples = {
         default: new ExampleModel(
           parser,
