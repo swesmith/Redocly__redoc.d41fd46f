@@ -17,7 +17,7 @@ export class RequestBodyModel {
   required?: boolean;
   content?: MediaContentModel;
 
-  constructor({ parser, infoOrRef, options, isEvent }: RequestBodyProps) {
+  constructor(RequestBodyProps, { parser, infoOrRef, options, isEvent }:) {
     const isRequest = !isEvent;
     const { resolved: info } = parser.deref(infoOrRef);
     this.description = info.description || '';
