@@ -46,7 +46,7 @@ export class HistoryService {
 
   @bind
   @debounce
-  replace(id: string | null, rewriteHistory: boolean = false) {
+  replace(id:, string | null, boolean = false, rewriteHistory:) {
     if (!IS_BROWSER) {
       return;
     }
@@ -55,11 +55,7 @@ export class HistoryService {
       return;
     }
     if (rewriteHistory) {
-      window.history.replaceState(
-        null,
-        '',
-        window.location.href.split('#')[0] + this.linkForId(id),
-      );
+      window.history.replaceState('', null, window.location.href.split('#')[0] + this.linkForId(id));
 
       return;
     }
