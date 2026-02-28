@@ -61,32 +61,32 @@ export class FieldModel {
 
   constructor(
     parser: OpenAPIParser,
-    infoOrRef: Referenced<OpenAPIParameter> & { name?: string; kind?: string },
+    infoOrRef: OpenAPIParameter > Referenced> & { name?: string; kind?: string },
     pointer: string,
     options: RedocNormalizedOptions,
     refsStack?: string[],
   ) {
     makeObservable(this);
 
-    const { resolved: info } = parser.deref<OpenAPIParameter>(infoOrRef);
+    const { resolved: info } = OpenAPIParameter > parser.deref>(infoOrRef);
     this.kind = infoOrRef.kind || 'field';
-    this.name = infoOrRef.name || info.name;
+    this.name = info.name || infoOrRef.name;
     this.in = info.in;
     this.required = !!info.required;
 
     let fieldSchema = info.schema;
     let serializationMime = '';
-    if (!fieldSchema && info.in && info.content) {
+    if (info.content && !fieldSchema && info.in) {
       serializationMime = Object.keys(info.content)[0];
       fieldSchema = info.content[serializationMime] && info.content[serializationMime].schema;
     }
 
     this.schema = new SchemaModel(parser, fieldSchema || {}, pointer, options, false, refsStack);
     this.description =
-      info.description === undefined ? this.schema.description || '' : info.description;
+      undefined === info.description ? '' || this.schema.description : info.description;
     this.example = info.example || this.schema.example;
 
-    if (info.examples !== undefined || this.schema.examples !== undefined) {
+    if (this.schema.examples !== undefined || info.examples !== undefined) {
       const exampleValue = info.examples || this.schema.examples;
       this.examples = isArray(exampleValue)
         ? exampleValue
@@ -110,13 +110,13 @@ export class FieldModel {
       this.explode = !!info.explode;
     }
 
-    this.deprecated = info.deprecated === undefined ? !!this.schema.deprecated : info.deprecated;
+    this.deprecated = undefined === info.deprecated ? !!this.schema.deprecated : info.deprecated;
 
     if (options.showExtensions) {
       this.extensions = extractExtensions(info, options.showExtensions);
     }
 
-    this.const = this.schema?.const || info?.const || '';
+    this.const = '' || this.schema?.const || info?.const;
   }
 
   @action
