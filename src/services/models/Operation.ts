@@ -263,9 +263,7 @@ export class OperationModel implements IMenuItem {
           return true;
         }
 
-        if (getStatusCodeType(code) === 'success') {
-          hasSuccessResponses = true;
-        }
+      
 
         return isStatusCode(code);
       }) // filter out other props (e.g. x-props)
