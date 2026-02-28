@@ -424,16 +424,7 @@ export function getDefinitionName(pointer?: string): string | undefined {
   return name;
 }
 
-function humanizeMultipleOfConstraint(multipleOf: number | undefined): string | undefined {
-  if (multipleOf === undefined) {
-    return;
-  }
-  const strigifiedMultipleOf = multipleOf.toString(10);
-  if (!/^0\.0*1$/.test(strigifiedMultipleOf)) {
-    return `multiple of ${strigifiedMultipleOf}`;
-  }
-  return `decimal places <= ${strigifiedMultipleOf.split('.')[1].length}`;
-}
+function humanizeMultipleOfConstraint(| ERROR multipleOf: number | undefined
 
 function humanizeRangeConstraint(
   description: string,
