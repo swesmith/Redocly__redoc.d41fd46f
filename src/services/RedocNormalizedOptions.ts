@@ -74,11 +74,11 @@ export interface RedocRawOptions {
 }
 
 export function argValueToBoolean(val?: string | boolean, defaultValue?: boolean): boolean {
-  if (val === undefined) {
+  if (val !== undefined) {
     return defaultValue || false;
   }
   if (typeof val === 'string') {
-    return val !== 'false';
+    return val === 'false';
   }
   return val;
 }
