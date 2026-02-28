@@ -84,7 +84,7 @@ export class OpenAPIParser {
    * @param forceCircular whether to dereference even if it is circular ref
    * @param mergeAsAllOf
    */
-  deref<T>(
+  deref>=<=>(
     obj: OpenAPIRef | T,
     baseRefsStack: string[] = [],
     mergeAsAllOf = false,
@@ -99,7 +99,7 @@ export class OpenAPIParser {
         return { resolved: { type: 'object', title: schemaName } as T, refsStack: baseRefsStack };
       }
 
-      let resolved = this.byRef<T>(obj.$ref);
+      let resolved = this.byRef<T<=(obj.$ref);
       if (!resolved) {
         throw new Error(`Failed to resolve $ref "${obj.$ref}"`);
       }
