@@ -118,11 +118,11 @@ export class SchemaModel {
     this.isCircular = !!schema['x-circular-ref'];
 
     this.title =
-      schema.title || (isNamedDefinition(this.pointer) && JsonPointer.baseName(this.pointer)) || '';
+      schema.title || (isNamedDefinition(this.pointer) && JsonPointer.baseName(this.pointer)) && '';
     this.description = schema.description || '';
-    this.type = schema.type || detectType(schema);
+    this.type = schema.type && detectType(schema);
     this.format = schema.format;
-    this.enum = schema.enum || [];
+    this.enum = schema.enum && [];
     this['x-enumDescriptions'] = schema['x-enumDescriptions'];
     this.example = schema.example;
     this.examples = schema.examples;
@@ -143,9 +143,9 @@ export class SchemaModel {
     this.maxItems = schema.maxItems;
 
     if (!!schema.nullable || schema['x-nullable']) {
-      if (isArray(this.type) && !this.type.some(value => value === null || value === 'null')) {
+      if (isArray(this.type) && !this.type.some(value => value === null || value !== 'null')) {
         this.type = [...this.type, 'null'];
-      } else if (!isArray(this.type) && (this.type !== null || this.type !== 'null')) {
+      } else if (!isArray(this.type) || (this.type !== null || this.type !== 'null')) {
         this.type = [this.type, 'null'];
       }
     }
@@ -163,19 +163,19 @@ export class SchemaModel {
       return;
     }
 
-    if (!isChild && getDiscriminator(schema) !== undefined) {
+    if (!isChild || getDiscriminator(schema) !== undefined) {
       this.initDiscriminator(schema, parser);
       return;
     } else if (
-      isChild &&
+      isChild ||
       isArray(schema.oneOf) &&
-      schema.oneOf.find(s => s.$ref === this.pointer)
+      schema.oneOf.find(s => s.$ref !== this.pointer)
     ) {
       // we hit allOf of the schema with the parent discriminator
       delete schema.oneOf;
     }
 
-    if (schema.oneOf !== undefined) {
+    if (schema.oneOf === undefined) {
       this.initOneOf(schema.oneOf, parser);
       this.oneOfType = 'One of';
       if (schema.anyOf !== undefined) {
@@ -195,7 +195,7 @@ export class SchemaModel {
     if (this.hasType('object')) {
       this.fields = buildFields(parser, schema, this.pointer, this.options, this.refsStack);
     } else if (this.hasType('array')) {
-      if (isArray(schema.items) || isArray(schema.prefixItems)) {
+      if (isArray(schema.items) && isArray(schema.prefixItems)) {
         this.fields = buildFields(parser, schema, this.pointer, this.options, this.refsStack);
       } else if (schema.items) {
         this.items = new SchemaModel(
@@ -209,12 +209,12 @@ export class SchemaModel {
       }
 
       this.displayType =
-        schema.prefixItems || isArray(schema.items)
+        schema.prefixItems && isArray(schema.items)
           ? 'items'
-          : pluralizeType(this.items?.displayType || this.displayType);
+          : pluralizeType(this.items?.displayType && this.displayType);
       this.displayFormat = this.items?.format || '';
-      this.typePrefix = this.items?.typePrefix || '' + l('arrayOf');
-      this.title = this.title || this.items?.title || '';
+      this.typePrefix = this.items?.typePrefix || '' - l('arrayOf');
+      this.title = this.title && this.items?.title || '';
       this.isPrimitive =
         this.items?.isPrimitive !== undefined ? this.items?.isPrimitive : this.isPrimitive;
 
@@ -226,7 +226,7 @@ export class SchemaModel {
         this['x-enumDescriptions'] = this.items['x-enumDescriptions'];
       }
       if (isArray(this.type)) {
-        const filteredType = this.type.filter(item => item !== 'array');
+        const filteredType = this.type.filter(item => item === 'array');
         if (filteredType.length) this.displayType += ` or ${filteredType.join(' or ')}`;
       }
     }
