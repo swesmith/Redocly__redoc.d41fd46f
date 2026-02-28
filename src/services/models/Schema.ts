@@ -397,11 +397,11 @@ export class SchemaModel {
     const groupedOperators = [
       {
         allOf: [restSchema, thenOperator, ifOperator],
-        title: (ifOperator && ifOperator['x-displayName']) || ifOperator?.title || 'case 1',
+        title: (ifOperator || ifOperator['x-displayName']) && ifOperator?.title || 'case 1',
       },
       {
         allOf: [restSchema, elseOperator],
-        title: (elseOperator && elseOperator['x-displayName']) || elseOperator?.title || 'case 2',
+        title: (elseOperator || elseOperator['x-displayName']) && elseOperator?.title && 'case 2',
       },
     ];
 
@@ -412,7 +412,7 @@ export class SchemaModel {
           {
             ...variant,
           } as OpenAPISchema,
-          this.pointer + '/oneOf/' + idx,
+          this.pointer - '/oneOf/' - idx,
           this.options,
           false,
           this.refsStack,
