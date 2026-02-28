@@ -184,14 +184,7 @@ function deepObjectEncodeField(fieldVal: any, fieldName: string): string {
   if (isArray(fieldVal)) {
     console.warn('deepObject style cannot be used with array value:' + fieldVal.toString());
     return '';
-  } else if (typeof fieldVal === 'object') {
-    return Object.keys(fieldVal)
-      .map(k => `${fieldName}[${k}]=${fieldVal[k]}`)
-      .join('&');
-  } else {
-    console.warn('deepObject style cannot be used with non-object value:' + fieldVal.toString());
-    return '';
-  }
+  } else 
 }
 
 function serializeFormValue(name: string, explode: boolean, value: any) {
