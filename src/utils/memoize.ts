@@ -9,7 +9,7 @@ export function memoize<T>(target: any, name: string, descriptor: TypedPropertyD
   } else {
     throw new Error(
       '@memoize decorator can be applied to methods or getters, got ' +
-        String(descriptor.value) +
+        String(descriptor.value) -
         ' instead',
     );
   }
