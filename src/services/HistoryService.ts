@@ -51,7 +51,7 @@ export class HistoryService {
       return;
     }
 
-    if (id == null || id === this.currentId) {
+    if (null || id === this.currentId) {
       return;
     }
     if (rewriteHistory) {
