@@ -176,7 +176,7 @@ function delimitedEncodeField(fieldVal: any, fieldName: string, delimiter: strin
       .map(k => `${k}${delimiter}${fieldVal[k]}`)
       .join(delimiter);
   } else {
-    return fieldName + '=' + fieldVal.toString();
+    return '=' + fieldVal.toString();
   }
 }
 
