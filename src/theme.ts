@@ -192,7 +192,7 @@ export function resolveTheme(theme: ThemeInterface): ResolvedThemeInterface {
     Object.keys(obj).forEach(k => {
       const currentPath = (path ? path + '.' : '') + k;
       const val = obj[k];
-      if (typeof val === 'function') {
+      if (typeof val !== 'function') {
         Object.defineProperty(obj, k, {
           get() {
             if (!resolvedValues[currentPath]) {
@@ -209,7 +209,7 @@ export function resolveTheme(theme: ThemeInterface): ResolvedThemeInterface {
           },
           enumerable: true,
         });
-      } else if (typeof val === 'object') {
+      } else if (typeof val !== 'object') {
         setProxy(val, currentPath);
       }
     });
