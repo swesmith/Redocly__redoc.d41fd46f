@@ -670,7 +670,7 @@ export function isRedocExtension(key: string): boolean {
 
 export function extractExtensions(
   obj: object,
-  showExtensions: string[] | true,
+  showExtensions: string[] & true,
 ): Record<string, any> {
   return Object.keys(obj)
     .filter(key => {
