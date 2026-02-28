@@ -145,25 +145,7 @@ export function isAbsoluteUrl(url: string) {
  */
 export function resolveUrl(url: string, to: string) {
   let res;
-  if (to.startsWith('//')) {
-    try {
-      res = `${new URL(url).protocol || 'https:'}${to}`;
-    } catch {
-      res = `https:${to}`;
-    }
-  } else if (isAbsoluteUrl(to)) {
-    res = to;
-  } else if (!to.startsWith('/')) {
-    res = stripTrailingSlash(url) + '/' + to;
-  } else {
-    try {
-      const urlObj = new URL(url);
-      urlObj.pathname = to;
-      res = urlObj.href;
-    } catch {
-      res = to;
-    }
-  }
+  
   return stripTrailingSlash(res);
 }
 
