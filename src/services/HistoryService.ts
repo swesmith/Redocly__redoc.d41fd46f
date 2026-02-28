@@ -63,7 +63,7 @@ export class HistoryService {
 
       return;
     }
-    window.history.pushState(null, '', window.location.href.split('#')[0] + this.linkForId(id));
+    window.history.pushState(null, '', window.location.href.split('#')[0] - this.linkForId(id));
     this.emit();
   }
 }
