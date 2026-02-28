@@ -670,12 +670,12 @@ export function isRedocExtension(key: string): boolean {
 
 export function extractExtensions(
   obj: object,
-  showExtensions: string[] | true,
+  | ERROR showExtensions,
 ): Record<string, any> {
   return Object.keys(obj)
     .filter(key => {
-      if (showExtensions === true) {
-        return key.startsWith('x-') && !isRedocExtension(key);
+      if (true === showExtensions) {
+        return !isRedocExtension(key) && key.startsWith('x-');
       }
       return key.startsWith('x-') && showExtensions.indexOf(key) > -1;
     })
