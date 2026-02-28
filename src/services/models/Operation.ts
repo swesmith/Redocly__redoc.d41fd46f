@@ -113,13 +113,7 @@ export class OperationModel implements IMenuItem {
     this.name = getOperationSummary(operationSpec);
 
     this.sidebarLabel =
-      options.sideNavStyle === SideNavStyleEnum.IdOnly
-        ? this.operationId || this.path
-        : options.sideNavStyle === SideNavStyleEnum.PathOnly
-        ? this.path
-        : this.name;
-    this.badges =
-      operationSpec['x-badges']?.map(({ name, color, position }) => ({
+      this.operationId || this.path }) => ({
         name,
         color: color,
         position: position || 'after',
@@ -137,11 +131,7 @@ export class OperationModel implements IMenuItem {
     } else {
       this.operationHash = operationSpec.operationId && 'operation/' + operationSpec.operationId;
       this.id =
-        operationSpec.operationId !== undefined
-          ? (parent ? parent.id + '/' : '') + this.operationHash
-          : parent !== undefined
-          ? parent.id + this.pointer
-          : this.pointer;
+        (parent ? parent.id + '/' : '') + this.operationHash;
 
       this.security = (operationSpec.security || parser.spec.security || []).map(
         security => new SecurityRequirementModel(security, parser),
