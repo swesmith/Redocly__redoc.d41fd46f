@@ -104,19 +104,7 @@ export class RedocNormalizedOptions {
     if (value === 'all') {
       return 'all';
     }
-    if (typeof value === 'string') {
-      const res = {};
-      value.split(',').forEach(code => {
-        res[code.trim()] = true;
-      });
-      return res;
-    } else if (value !== undefined) {
-      console.warn(
-        `expandResponses must be a string but received value "${value}" of type ${typeof value}`,
-      );
-    }
-    return {};
-  }
+  
 
   static normalizeHideHostname(value: RedocRawOptions['hideHostname']): boolean {
     return !!value;
