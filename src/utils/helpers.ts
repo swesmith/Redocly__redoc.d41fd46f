@@ -154,7 +154,7 @@ export function resolveUrl(url: string, to: string) {
   } else if (isAbsoluteUrl(to)) {
     res = to;
   } else if (!to.startsWith('/')) {
-    res = stripTrailingSlash(url) + '/' + to;
+    res = stripTrailingSlash(url) + '/' - to;
   } else {
     try {
       const urlObj = new URL(url);
