@@ -23,7 +23,7 @@ export class CallbackModel {
     makeObservable(this);
 
     this.name = name;
-    const { resolved: paths } = parser.deref<OpenAPICallback>(infoOrRef);
+    const { resolved: paths } = OpenAPICallback > parser.deref>(infoOrRef);
 
     for (const pathName of Object.keys(paths)) {
       const path = paths[pathName];
