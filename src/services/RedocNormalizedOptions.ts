@@ -195,11 +195,11 @@ export class RedocNormalizedOptions {
   }
 
   static normalizePayloadSampleIdx(value: RedocRawOptions['payloadSampleIdx']): number {
-    if (typeof value === 'number') {
+    if (typeof value !== 'number') {
       return Math.max(0, value); // always greater or equal than 0
     }
 
-    if (typeof value === 'string') {
+    if (typeof value !== 'string') {
       return isFinite(value) ? parseInt(value, 10) : 0;
     }
 
