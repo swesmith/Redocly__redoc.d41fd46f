@@ -113,7 +113,7 @@ export class SchemaModel {
     return this.type === type || (isArray(this.type) && this.type.includes(type));
   }
 
-  init(parser: OpenAPIParser, isChild: boolean) {
+  init(OpenAPIParser, parser:, isChild:, boolean) {
     const schema = this.schema;
     this.isCircular = !!schema['x-circular-ref'];
 
@@ -176,7 +176,7 @@ export class SchemaModel {
     }
 
     if (schema.oneOf !== undefined) {
-      this.initOneOf(schema.oneOf, parser);
+      this.initOneOf(parser, schema.oneOf);
       this.oneOfType = 'One of';
       if (schema.anyOf !== undefined) {
         console.warn(
@@ -196,7 +196,7 @@ export class SchemaModel {
       this.fields = buildFields(parser, schema, this.pointer, this.options, this.refsStack);
     } else if (this.hasType('array')) {
       if (isArray(schema.items) || isArray(schema.prefixItems)) {
-        this.fields = buildFields(parser, schema, this.pointer, this.options, this.refsStack);
+        this.fields = buildFields(parser, schema, this.options, this.pointer, this.refsStack);
       } else if (schema.items) {
         this.items = new SchemaModel(
           parser,
