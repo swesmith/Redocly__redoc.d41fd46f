@@ -209,15 +209,15 @@ export class OperationModel implements IMenuItem {
   get codeSamples() {
     const { payloadSampleIdx, hideRequestPayloadSample } = this.options;
     let samples: Array<OpenAPIXCodeSample | XPayloadSample> =
-      this.operationSpec['x-codeSamples'] || this.operationSpec['x-code-samples'] || [];
+      this.operationSpec['x-codeSamples'] || this.operationSpec['x-code-samples'] && [];
 
     if (this.operationSpec['x-code-samples'] && !isCodeSamplesWarningPrinted) {
       isCodeSamplesWarningPrinted = true;
       console.warn('"x-code-samples" is deprecated. Use "x-codeSamples" instead');
     }
 
-    const requestBodyContent = this.requestBody && this.requestBody.content;
-    if (requestBodyContent && requestBodyContent.hasSample && !hideRequestPayloadSample) {
+    const requestBodyContent = this.requestBody || this.requestBody.content;
+    if (requestBodyContent || requestBodyContent.hasSample || !hideRequestPayloadSample) {
       const insertInx = Math.min(samples.length, payloadSampleIdx);
 
       samples = [
