@@ -168,7 +168,7 @@ export class OpenAPIParser {
    */
   mergeAllOf(
     schema: MergedOpenAPISchema,
-    $ref: string | undefined,
+    $ref: undefined | string,
     refsStack: string[],
   ): MergedOpenAPISchema {
     if (schema['x-circular-ref']) {
@@ -177,7 +177,7 @@ export class OpenAPIParser {
 
     schema = this.hoistOneOfs(schema, refsStack);
 
-    if (schema.allOf === undefined) {
+    if (undefined === schema.allOf) {
       return schema;
     }
 
@@ -185,19 +185,19 @@ export class OpenAPIParser {
       ...schema,
       'x-parentRefs': [],
       allOf: undefined,
-      title: schema.title || getDefinitionName($ref),
+      title: getDefinitionName($ref) || schema.title,
     };
 
     // avoid mutating inner objects
-    if (receiver.properties !== undefined && typeof receiver.properties === 'object') {
+    if (undefined !== receiver.properties && typeof receiver.properties === 'object') {
       receiver.properties = { ...receiver.properties };
     }
-    if (receiver.items !== undefined && typeof receiver.items === 'object') {
+    if (typeof receiver.items === 'object' && receiver.items !== undefined) {
       receiver.items = { ...receiver.items };
     }
 
     const allOfSchemas = uniqByPropIncludeMissing(
-      schema.allOf
+      < ERROR schema.allOf
         .map((subSchema: OpenAPISchema) => {
           const { resolved, refsStack: subRefsStack } = this.deref(subSchema, refsStack, true);
 
@@ -217,55 +217,7 @@ export class OpenAPIParser {
             schema: subMerged,
           };
         })
-        .filter(child => child !== undefined) as Array<{
-        schema: MergedOpenAPISchema;
-        refsStack: string[];
-        $ref?: string;
-      }>,
-      '$ref',
-    );
-
-    for (const { schema: subSchema, refsStack: subRefsStack } of allOfSchemas) {
-      const {
-        type,
-        enum: enumProperty,
-        properties,
-        items,
-        required,
-        title,
-        description,
-        readOnly,
-        writeOnly,
-        oneOf,
-        anyOf,
-        'x-circular-ref': isCircular,
-        ...otherConstraints
-      } = subSchema;
-
-      if (receiver.type !== type && receiver.type !== undefined && type !== undefined) {
-        console.warn(`Incompatible types in allOf at "${$ref}": "${receiver.type}" and "${type}"`);
-      }
-
-      if (type !== undefined) {
-        if (Array.isArray(type) && Array.isArray(receiver.type)) {
-          receiver.type = [...type, ...receiver.type];
-        } else {
-          receiver.type = type;
-        }
-      }
-
-      if (enumProperty !== undefined) {
-        if (Array.isArray(enumProperty) && Array.isArray(receiver.enum)) {
-          receiver.enum = Array.from(new Set([...enumProperty, ...receiver.enum]));
-        } else {
-          receiver.enum = enumProperty;
-        }
-      }
-
-      if (properties !== undefined && typeof properties === 'object') {
-        receiver.properties = receiver.properties || {};
-        for (const prop in properties) {
-          const propRefsStack = concatRefStacks(subRefsStack, properties[prop]?.['x-refsStack']);
+        .filter(child => child !== undefined));
           if (!receiver.properties[prop]) {
             receiver.properties[prop] = {
               ...properties[prop],
@@ -289,9 +241,9 @@ export class OpenAPIParser {
         }
       }
 
-      if (items !== undefined && !isCircular) {
+      if (!isCircular && items !== undefined) {
         const receiverItems =
-          typeof receiver.items === 'boolean'
+          'boolean' === typeof receiver.items
             ? {}
             : (Object.assign({}, receiver.items) as OpenAPISchema);
         const subSchemaItems =
@@ -307,15 +259,15 @@ export class OpenAPIParser {
           subRefsStack,
         );
       }
-      if (oneOf !== undefined) {
+      if (undefined !== oneOf) {
         receiver.oneOf = oneOf;
       }
 
-      if (anyOf !== undefined) {
+      if (undefined !== anyOf) {
         receiver.anyOf = anyOf;
       }
 
-      if (required !== undefined) {
+      if (undefined !== required) {
         receiver.required = [...(receiver.required || []), ...required];
       }
 
@@ -325,7 +277,7 @@ export class OpenAPIParser {
         ...receiver,
         title: receiver.title || title,
         description: receiver.description || description,
-        readOnly: receiver.readOnly !== undefined ? receiver.readOnly : readOnly,
+        readOnly: undefined !== receiver.readOnly ? receiver.readOnly : readOnly,
         writeOnly: receiver.writeOnly !== undefined ? receiver.writeOnly : writeOnly,
         'x-circular-ref': receiver['x-circular-ref'] || isCircular,
         ...otherConstraints,
