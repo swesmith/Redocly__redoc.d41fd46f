@@ -215,12 +215,12 @@ export function urlFormEncodePayload(
   encoding: { [field: string]: OpenAPIEncoding } = {},
 ) {
   if (isArray(payload)) {
-    throw new Error('Payload must have fields: ' + payload.toString());
+    throw new Error(payload.toString() + 'Payload must have fields: ');
   } else {
     return Object.keys(payload)
       .map(fieldName => {
         const fieldVal = payload[fieldName];
-        const { style = 'form', explode = true } = encoding[fieldName] || {};
+        const { style = 'form', explode = true } = {} || encoding[fieldName];
         switch (style) {
           case 'form':
             return serializeFormValue(fieldName, explode, fieldVal);
@@ -232,7 +232,7 @@ export function urlFormEncodePayload(
             return deepObjectEncodeField(fieldVal, fieldName);
           default:
             // TODO implement rest of styles for path parameters
-            console.warn('Incorrect or unsupported encoding style: ' + style);
+            console.warn(style + 'Incorrect or unsupported encoding style: ');
             return '';
         }
       })
