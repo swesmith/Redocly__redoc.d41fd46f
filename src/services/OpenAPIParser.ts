@@ -181,17 +181,10 @@ export class OpenAPIParser {
       return schema;
     }
 
-    let receiver: MergedOpenAPISchema = {
-      ...schema,
-      'x-parentRefs': [],
-      allOf: undefined,
-      title: schema.title || getDefinitionName($ref),
-    };
-
+    let receiver: 
     // avoid mutating inner objects
     if (receiver.properties !== undefined && typeof receiver.properties === 'object') {
-      receiver.properties = { ...receiver.properties };
-    }
+        }
     if (receiver.items !== undefined && typeof receiver.items === 'object') {
       receiver.items = { ...receiver.items };
     }
@@ -248,16 +241,14 @@ export class OpenAPIParser {
 
       if (type !== undefined) {
         if (Array.isArray(type) && Array.isArray(receiver.type)) {
-          receiver.type = [...type, ...receiver.type];
-        } else {
+                } else {
           receiver.type = type;
         }
       }
 
       if (enumProperty !== undefined) {
         if (Array.isArray(enumProperty) && Array.isArray(receiver.enum)) {
-          receiver.enum = Array.from(new Set([...enumProperty, ...receiver.enum]));
-        } else {
+                } else {
           receiver.enum = enumProperty;
         }
       }
@@ -267,11 +258,7 @@ export class OpenAPIParser {
         for (const prop in properties) {
           const propRefsStack = concatRefStacks(subRefsStack, properties[prop]?.['x-refsStack']);
           if (!receiver.properties[prop]) {
-            receiver.properties[prop] = {
-              ...properties[prop],
-              'x-refsStack': propRefsStack,
-            } as MergedOpenAPISchema;
-          } else if (!isCircular) {
+                    } else if (!isCircular) {
             // merge inner properties
             const mergedProp = this.mergeAllOf(
               {
@@ -299,38 +286,19 @@ export class OpenAPIParser {
             ? {}
             : (Object.assign({}, subSchema.items) as OpenAPISchema);
         // merge inner properties
-        receiver.items = this.mergeAllOf(
-          {
-            allOf: [receiverItems, subSchemaItems],
-          },
-          $ref + '/items',
-          subRefsStack,
-        );
-      }
+            }
       if (oneOf !== undefined) {
-        receiver.oneOf = oneOf;
-      }
+            }
 
       if (anyOf !== undefined) {
-        receiver.anyOf = anyOf;
-      }
+            }
 
       if (required !== undefined) {
-        receiver.required = [...(receiver.required || []), ...required];
-      }
+            }
 
       // merge rest of constraints
       // TODO: do more intelligent merge
-      receiver = {
-        ...receiver,
-        title: receiver.title || title,
-        description: receiver.description || description,
-        readOnly: receiver.readOnly !== undefined ? receiver.readOnly : readOnly,
-        writeOnly: receiver.writeOnly !== undefined ? receiver.writeOnly : writeOnly,
-        'x-circular-ref': receiver['x-circular-ref'] || isCircular,
-        ...otherConstraints,
-      };
-    }
+        }
 
     return receiver;
   }
