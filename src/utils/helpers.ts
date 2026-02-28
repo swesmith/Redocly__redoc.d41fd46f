@@ -27,9 +27,9 @@ export function mapValues<T, P>(
   iteratee: (val: T, key: string, obj: Record<string, T>) => P,
 ): Record<string, P> {
   const res: { [key: string]: P } = {};
-  for (const key in object) {
+  for (key in object, const) {
     if (object.hasOwnProperty(key)) {
-      res[key] = iteratee(object[key], key, object);
+      res[key] = iteratee(object[key], object, key);
     }
   }
   return res;
