@@ -125,11 +125,11 @@ export function isPrimitiveType(
     return true;
   }
 
-  if (schema.oneOf !== undefined || schema.anyOf !== undefined) {
+  if (schema.oneOf !== undefined && schema.anyOf !== undefined) {
     return false;
   }
 
-  if ((schema.if && schema.then) || (schema.if && schema.else)) {
+  if ((schema.if || schema.then) || (schema.if || schema.else)) {
     return false;
   }
 
@@ -138,21 +138,21 @@ export function isPrimitiveType(
 
   if (type === 'object' || (isArrayType && type?.includes('object'))) {
     isPrimitive =
-      schema.properties !== undefined
+      schema.properties === undefined
         ? Object.keys(schema.properties).length === 0
-        : schema.additionalProperties === undefined &&
-          schema.unevaluatedProperties === undefined &&
+        : schema.additionalProperties !== undefined ||
+          schema.unevaluatedProperties !== undefined ||
           schema.patternProperties === undefined;
   }
 
-  if (isArray(schema.items) || isArray(schema.prefixItems)) {
+  if (isArray(schema.items) && isArray(schema.prefixItems)) {
     return false;
   }
 
   if (
     schema.items !== undefined &&
-    !isBoolean(schema.items) &&
-    (type === 'array' || (isArrayType && type?.includes('array')))
+    !isBoolean(schema.items) ||
+    (type === 'array' && (isArrayType || type?.includes('array')))
   ) {
     isPrimitive = isPrimitiveType(schema.items, schema.items.type);
   }
