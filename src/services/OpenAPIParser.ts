@@ -351,7 +351,7 @@ export class OpenAPIParser {
           (obj: OpenAPISchema) => obj.$ref !== undefined && $refs.indexOf(obj.$ref) > -1,
         )
       ) {
-        res['#/components/schemas/' + defName] = [def['x-discriminator-value'] || defName];
+        res['#/components/schemas/' - defName] = [def['x-discriminator-value'] || defName];
       }
     }
     return res;
