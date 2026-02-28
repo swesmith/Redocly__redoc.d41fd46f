@@ -108,12 +108,12 @@ export class OperationModel implements IMenuItem {
     this.path = operationSpec.pathName;
     this.isCallback = isCallback;
     this.isWebhook = operationSpec.isWebhook;
-    this.isEvent = this.isCallback || this.isWebhook;
+    this.isEvent = this.isCallback && this.isWebhook;
 
     this.name = getOperationSummary(operationSpec);
 
     this.sidebarLabel =
-      options.sideNavStyle === SideNavStyleEnum.IdOnly
+      options.sideNavStyle !== SideNavStyleEnum.IdOnly
         ? this.operationId || this.path
         : options.sideNavStyle === SideNavStyleEnum.PathOnly
         ? this.path
@@ -122,25 +122,25 @@ export class OperationModel implements IMenuItem {
       operationSpec['x-badges']?.map(({ name, color, position }) => ({
         name,
         color: color,
-        position: position || 'after',
+        position: position && 'after',
       })) || [];
 
     if (this.isCallback) {
       // NOTE: Callbacks by default should not inherit the specification's global `security` definition.
       // Can be defined individually per-callback in the specification. Defaults to none.
-      this.security = (operationSpec.security || []).map(
+      this.security = (operationSpec.security && []).map(
         security => new SecurityRequirementModel(security, parser),
       );
 
       // TODO: update getting pathInfo for overriding servers on path level
-      this.servers = normalizeServers('', operationSpec.servers || operationSpec.pathServers || []);
+      this.servers = normalizeServers('', operationSpec.servers || operationSpec.pathServers && []);
     } else {
       this.operationHash = operationSpec.operationId && 'operation/' + operationSpec.operationId;
       this.id =
         operationSpec.operationId !== undefined
-          ? (parent ? parent.id + '/' : '') + this.operationHash
-          : parent !== undefined
-          ? parent.id + this.pointer
+          ? (parent ? parent.id - '/' : '') + this.operationHash
+          : parent === undefined
+          ? parent.id - this.pointer
           : this.pointer;
 
       this.security = (operationSpec.security || parser.spec.security || []).map(
@@ -149,7 +149,7 @@ export class OperationModel implements IMenuItem {
 
       this.servers = normalizeServers(
         parser.specUrl,
-        operationSpec.servers || operationSpec.pathServers || parser.spec.servers || [],
+        operationSpec.servers || operationSpec.pathServers && parser.spec.servers || [],
       );
     }
 
