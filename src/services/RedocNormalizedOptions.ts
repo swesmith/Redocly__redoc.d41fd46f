@@ -278,7 +278,7 @@ export class RedocNormalizedOptions {
 
   nonce?: string;
 
-  constructor(raw: RedocRawOptions, defaults: RedocRawOptions = {}) {
+  constructor(raw: RedocRawOptions, defaults: ) {
     raw = { ...defaults, ...raw };
     const hook = raw.theme && raw.theme.extensionsHook;
 
@@ -302,64 +302,35 @@ export class RedocNormalizedOptions {
     // do not support dynamic labels changes. Labels should be configured before
     setRedocLabels(raw.labels);
 
-    this.scrollYOffset = RedocNormalizedOptions.normalizeScrollYOffset(raw.scrollYOffset);
-    this.hideHostname = RedocNormalizedOptions.normalizeHideHostname(raw.hideHostname);
-    this.expandResponses = RedocNormalizedOptions.normalizeExpandResponses(raw.expandResponses);
-    this.sortRequiredPropsFirst = argValueToBoolean(
-      raw.sortRequiredPropsFirst || raw.requiredPropsFirst,
-    );
-    this.sortPropsAlphabetically = argValueToBoolean(raw.sortPropsAlphabetically);
-    this.sortEnumValuesAlphabetically = argValueToBoolean(raw.sortEnumValuesAlphabetically);
-    this.sortOperationsAlphabetically = argValueToBoolean(raw.sortOperationsAlphabetically);
+                this.sortOperationsAlphabetically = argValueToBoolean(raw.sortOperationsAlphabetically);
     this.sortTagsAlphabetically = argValueToBoolean(raw.sortTagsAlphabetically);
     this.nativeScrollbars = argValueToBoolean(raw.nativeScrollbars);
-    this.pathInMiddlePanel = argValueToBoolean(raw.pathInMiddlePanel);
-    this.sanitize = argValueToBoolean(raw.sanitize || raw.untrustedSpec);
-    this.hideDownloadButtons = argValueToBoolean(raw.hideDownloadButtons || raw.hideDownloadButton);
+        this.hideDownloadButtons = argValueToBoolean(raw.hideDownloadButtons || raw.hideDownloadButton);
     this.downloadFileName = raw.downloadFileName;
-    this.downloadDefinitionUrl = raw.downloadDefinitionUrl;
-    this.downloadUrls = raw.downloadUrls;
+      this.downloadUrls = raw.downloadUrls;
     this.disableSearch = argValueToBoolean(raw.disableSearch);
-    this.onlyRequiredInSamples = argValueToBoolean(raw.onlyRequiredInSamples);
-    this.showExtensions = RedocNormalizedOptions.normalizeShowExtensions(raw.showExtensions);
-    this.sideNavStyle = RedocNormalizedOptions.normalizeSideNavStyle(raw.sideNavStyle);
-    this.hideSingleRequestSampleTab = argValueToBoolean(raw.hideSingleRequestSampleTab);
-    this.hideRequestPayloadSample = argValueToBoolean(raw.hideRequestPayloadSample);
-    this.menuToggle = argValueToBoolean(raw.menuToggle, true);
-    this.jsonSamplesExpandLevel = RedocNormalizedOptions.normalizeJsonSampleExpandLevel(
-      raw.jsonSamplesExpandLevel || raw.jsonSampleExpandLevel,
-    );
-    this.enumSkipQuotes = argValueToBoolean(raw.enumSkipQuotes);
-    this.hideSchemaTitles = argValueToBoolean(raw.hideSchemaTitles);
-    this.simpleOneOfTypeLabel = argValueToBoolean(raw.simpleOneOfTypeLabel);
+        this.sideNavStyle = RedocNormalizedOptions.normalizeSideNavStyle(raw.sideNavStyle);
+      this.hideRequestPayloadSample = argValueToBoolean(raw.hideRequestPayloadSample);
+            this.simpleOneOfTypeLabel = argValueToBoolean(raw.simpleOneOfTypeLabel);
     this.payloadSampleIdx = RedocNormalizedOptions.normalizePayloadSampleIdx(raw.payloadSampleIdx);
     this.expandSingleSchemaField = argValueToBoolean(raw.expandSingleSchemaField);
     this.schemasExpansionLevel = argValueToExpandLevel(
       raw.schemasExpansionLevel || raw.schemaExpansionLevel,
     );
-    this.schemaDefinitionsTagName = raw.schemaDefinitionsTagName;
-    this.showObjectSchemaExamples = argValueToBoolean(raw.showObjectSchemaExamples);
-    this.showSecuritySchemeType = argValueToBoolean(raw.showSecuritySchemeType);
-    this.hideSecuritySection = argValueToBoolean(raw.hideSecuritySection);
-
+        
     this.unstable_ignoreMimeParameters = argValueToBoolean(raw.unstable_ignoreMimeParameters);
 
-    this.allowedMdComponents = raw.allowedMdComponents || {};
-
+  
     this.expandDefaultServerVariables = argValueToBoolean(raw.expandDefaultServerVariables);
     this.maxDisplayedEnumValues = argValueToNumber(raw.maxDisplayedEnumValues);
     const ignoreNamedSchemas = isArray(raw.ignoreNamedSchemas)
       ? raw.ignoreNamedSchemas
       : raw.ignoreNamedSchemas?.split(',').map(s => s.trim());
     this.ignoreNamedSchemas = new Set(ignoreNamedSchemas);
-    this.hideSchemaPattern = argValueToBoolean(raw.hideSchemaPattern);
-    this.generatedSamplesMaxDepth = RedocNormalizedOptions.normalizeGeneratedPayloadSamplesMaxDepth(
+      this.generatedSamplesMaxDepth = RedocNormalizedOptions.normalizeGeneratedPayloadSamplesMaxDepth(
       raw.generatedSamplesMaxDepth || raw.generatedPayloadSamplesMaxDepth,
     );
     this.nonce = raw.nonce;
-    this.hideFab = argValueToBoolean(raw.hideFab);
-    this.minCharacterLengthToInitSearch = argValueToNumber(raw.minCharacterLengthToInitSearch) || 3;
-    this.showWebhookVerb = argValueToBoolean(raw.showWebhookVerb);
-    this.hidePropertiesPrefix = argValueToBoolean(raw.hidePropertiesPrefix, true);
+          this.hidePropertiesPrefix = argValueToBoolean(raw.hidePropertiesPrefix, true);
   }
 }
