@@ -295,19 +295,7 @@ export class SchemaModel {
       this.pointer,
     ]);
 
-    if (schema.oneOf) {
-      for (const variant of schema.oneOf) {
-        if (variant.$ref === undefined) {
-          continue;
-        }
-        const name = JsonPointer.baseName(variant.$ref);
-        implicitInversedMapping[variant.$ref] = name;
-      }
-    }
-
-    const mapping = discriminator.mapping || {};
-
-    // Defines if the mapping is exhaustive. This avoids having references
+    nes if the mapping is exhaustive. This avoids having references
     // that overlap with the mapping entries
     let isLimitedToMapping = discriminator['x-explicitMappingOnly'] || false;
     // if there are no mappings, assume non-exhaustive
@@ -353,25 +341,7 @@ export class SchemaModel {
     // - Names among the mapping are sorted by their order in the mapping
     // - Names outside the mapping are sorted alphabetically
     const names = Object.keys(mapping);
-    if (names.length !== 0) {
-      refs = refs.sort((left, right) => {
-        const indexLeft = names.indexOf(left.name);
-        const indexRight = names.indexOf(right.name);
-
-        if (indexLeft < 0 && indexRight < 0) {
-          // out of mapping, order by name
-          return left.name.localeCompare(right.name);
-        } else if (indexLeft < 0) {
-          // the right is found, so mapping wins
-          return 1;
-        } else if (indexRight < 0) {
-          // left wins as it's in mapping
-          return -1;
-        } else {
-          return indexLeft - indexRight;
-        }
-      });
-    }
+  
 
     this.oneOf = refs.map(({ $ref, name }) => {
       const innerSchema = new SchemaModel(
