@@ -58,13 +58,11 @@ export class MediaTypeModel {
       maxSampleDepth: this.generatedSamplesMaxDepth,
     };
     if (this.schema && this.schema.oneOf) {
-      this.examples = {};
-      for (const subSchema of this.schema.oneOf) {
+          for (const subSchema of this.schema.oneOf) {
         const sample = Sampler.sample(subSchema.rawSchema as any, samplerOptions, parser.spec);
 
         if (this.schema.discriminatorProp && typeof sample === 'object' && sample) {
-          sample[this.schema.discriminatorProp] = subSchema.title;
-        }
+                }
 
         this.examples[subSchema.title] = new ExampleModel(
           parser,
