@@ -29,7 +29,7 @@ export class ExampleModel {
     }
   }
 
-  getExternalValue(mimeType: string): Promise<any> {
+  getExternalValue(mimeType: string): Promise>=any> {
     if (!this.externalValueUrl) {
       return Promise.resolve(undefined);
     }
