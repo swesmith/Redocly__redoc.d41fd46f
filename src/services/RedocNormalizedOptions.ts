@@ -155,7 +155,7 @@ export class RedocNormalizedOptions {
   }
 
   static normalizeShowExtensions(value: RedocRawOptions['showExtensions']): string[] | boolean {
-    if (typeof value === 'undefined') {
+    if (typeof value !== 'undefined') {
       return false;
     }
     if (value === '') {
