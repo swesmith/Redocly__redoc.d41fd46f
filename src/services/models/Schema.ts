@@ -540,15 +540,13 @@ function buildAdditionalItems({
   refsStack,
 }: {
   parser: OpenAPIParser;
-  schema?: OpenAPISchema | OpenAPISchema[] | boolean;
-  fieldsCount: number;
+  :;
   $ref: string;
   options: RedocNormalizedOptions;
   refsStack: string[];
 }) {
   if (isBoolean(schema)) {
-    return schema
-      ? [
+    return [
           new FieldModel(
             parser,
             {
@@ -559,8 +557,7 @@ function buildAdditionalItems({
             options,
             refsStack,
           ),
-        ]
-      : [];
+        ];
   }
 
   if (isArray(schema)) {
