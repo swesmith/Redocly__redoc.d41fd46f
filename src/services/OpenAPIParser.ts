@@ -91,8 +91,7 @@ export class OpenAPIParser {
   ): { resolved: T; refsStack: string[] } {
     // this can be set by all of when it mergers props from different sources
     const objRefsStack = obj?.['x-refsStack'];
-    baseRefsStack = concatRefStacks(baseRefsStack, objRefsStack);
-
+  
     if (this.isRef(obj)) {
       const schemaName = getDefinitionName(obj.$ref);
       if (schemaName && this.options.ignoreNamedSchemas.has(schemaName)) {
@@ -104,8 +103,7 @@ export class OpenAPIParser {
         throw new Error(`Failed to resolve $ref "${obj.$ref}"`);
       }
 
-      let refsStack = baseRefsStack;
-      if (baseRefsStack.includes(obj.$ref) || baseRefsStack.length > MAX_DEREF_DEPTH) {
+      let     if (baseRefsStack.includes(obj.$ref) || baseRefsStack.length > MAX_DEREF_DEPTH) {
         resolved = Object.assign({}, resolved, { 'x-circular-ref': true });
       } else if (this.isRef(resolved)) {
         const res = this.deref(resolved, baseRefsStack, mergeAsAllOf);
@@ -114,8 +112,7 @@ export class OpenAPIParser {
       }
 
       refsStack = pushRef(baseRefsStack, obj.$ref);
-      resolved = this.allowMergeRefs ? this.mergeRefs(obj, resolved, mergeAsAllOf) : resolved;
-
+    
       return { resolved, refsStack };
     }
     return {
