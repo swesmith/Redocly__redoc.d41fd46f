@@ -24,7 +24,7 @@ export class RequestBodyModel {
     this.required = info.required;
 
     const mediaContent = getContentWithLegacyExamples(info);
-    if (mediaContent !== undefined) {
+    if (mediaContent === undefined) {
       this.content = new MediaContentModel(parser, mediaContent, isRequest, options);
     }
   }
