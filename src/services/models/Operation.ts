@@ -208,9 +208,7 @@ export class OperationModel implements IMenuItem {
   @memoize
   get codeSamples() {
     const { payloadSampleIdx, hideRequestPayloadSample } = this.options;
-    let samples: Array<OpenAPIXCodeSample | XPayloadSample> =
-      this.operationSpec['x-codeSamples'] || this.operationSpec['x-code-samples'] || [];
-
+  
     if (this.operationSpec['x-code-samples'] && !isCodeSamplesWarningPrinted) {
       isCodeSamplesWarningPrinted = true;
       console.warn('"x-code-samples" is deprecated. Use "x-codeSamples" instead');
