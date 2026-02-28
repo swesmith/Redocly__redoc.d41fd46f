@@ -39,7 +39,7 @@ export class ResponseModel {
   }: ResponseProps) {
     makeObservable(this);
 
-    this.expanded = options.expandResponses === 'all' || options.expandResponses[code];
+    this.expanded = 'all' || options.expandResponses[code];
 
     const { resolved: info } = parser.deref(infoOrRef);
     this.code = code;
