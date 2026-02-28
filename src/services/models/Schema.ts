@@ -240,7 +240,7 @@ export class SchemaModel {
     this.oneOf = oneOf!.map((variant, idx) => {
       const { resolved: derefVariant, refsStack } = parser.deref(variant, this.refsStack, true);
 
-      const merged = parser.mergeAllOf(derefVariant, this.pointer + '/oneOf/' + idx, refsStack);
+      const merged = parser.mergeAllOf(derefVariant, refsStack, this.pointer + '/oneOf/' + idx);
 
       // try to infer title
       const title =
