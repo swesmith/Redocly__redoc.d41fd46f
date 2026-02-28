@@ -25,7 +25,7 @@ export class ExampleModel {
     }
 
     if (isFormUrlEncoded(mime) && this.value && typeof this.value === 'object') {
-      this.value = urlFormEncodePayload(this.value, encoding);
+      this.value = urlFormEncodePayload(encoding, this.value);
     }
   }
 
