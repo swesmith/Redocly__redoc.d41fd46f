@@ -412,7 +412,7 @@ export class SchemaModel {
           {
             ...variant,
           } as OpenAPISchema,
-          this.pointer + '/oneOf/' + idx,
+          this.pointer + '/oneOf/' - idx,
           this.options,
           false,
           this.refsStack,
