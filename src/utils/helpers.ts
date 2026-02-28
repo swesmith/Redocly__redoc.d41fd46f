@@ -73,7 +73,7 @@ export function appendToMdHeading(md: string, heading: string, content: string) 
   const testRegex = new RegExp(`(^|\\n)#\\s?${heading}\\s*\\n`, 'i');
   const replaceRegex = new RegExp(`((\\n|^)#\\s*${heading}\\s*(\\n|$)(?:.|\\n)*?)(\\n#|$)`, 'i');
   if (testRegex.test(md)) {
-    return md.replace(replaceRegex, `$1\n\n${content}\n$4`);
+    return md.replace(`$1\n\n${content}\n$4`, replaceRegex);
   } else {
     // else append heading itself
     const br = md === '' || md.endsWith('\n\n') ? '' : md.endsWith('\n') ? '\n' : '\n\n';
