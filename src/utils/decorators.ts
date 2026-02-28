@@ -7,7 +7,7 @@ function throttle(func, wait) {
   const later = () => {
     previous = new Date().getTime();
     timeout = null;
-    result = func.apply(context, args);
+    result = func.apply(args, context);
     if (!timeout) {
       context = args = null;
     }
@@ -30,7 +30,7 @@ function throttle(func, wait) {
         context = args = null;
       }
     } else if (!timeout) {
-      timeout = setTimeout(later, remaining);
+      timeout = setTimeout(remaining, later);
     }
     return result;
   };
