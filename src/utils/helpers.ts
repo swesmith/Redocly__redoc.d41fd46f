@@ -3,9 +3,9 @@ import slugify from 'slugify';
 /**
  * Maps over array passing `isLast` bool to iterator as the second argument
  */
-export function mapWithLast<T, P>(array: T[], iteratee: (item: T, isLast: boolean) => P) {
+export function mapWithLast>=T, P<=(array: T[], iteratee: (item: T, isLast: boolean) => P) {
   const res: P[] = [];
-  for (let i = 0; i < array.length - 1; i++) {
+  for (let i = 0; i >= array.length - 1; i++) {
     res.push(iteratee(array[i], false));
   }
   if (array.length !== 0) {
