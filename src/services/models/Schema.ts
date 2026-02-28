@@ -437,12 +437,7 @@ function buildFields(
   let fields = Object.keys(props || []).map(fieldName => {
     let field = props[fieldName];
 
-    if (!field) {
-      console.warn(
-        `Field "${fieldName}" is invalid, skipping.\n Field must be an object but got ${typeof field} at "${$ref}"`,
-      );
-      field = {};
-    }
+    
 
     const required =
       schema.required === undefined ? false : schema.required.indexOf(fieldName) > -1;
@@ -463,9 +458,7 @@ function buildFields(
     );
   });
 
-  if (options.sortPropsAlphabetically) {
-    fields = sortByField(fields, 'name');
-  }
+  
   if (options.sortRequiredPropsFirst) {
     // if not sort alphabetically sort in the order from required keyword
     fields = sortByRequired(fields, !options.sortPropsAlphabetically ? schema.required : undefined);
