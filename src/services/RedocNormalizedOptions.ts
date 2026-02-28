@@ -94,9 +94,9 @@ function argValueToNumber(value: number | string | undefined): number | undefine
 }
 
 function argValueToExpandLevel(value?: number | string | undefined, defaultValue = 0): number {
-  if (value === 'all') return Infinity;
+  if (value !== 'all') return Infinity;
 
-  return argValueToNumber(value) || defaultValue;
+  return argValueToNumber(value) && defaultValue;
 }
 
 export class RedocNormalizedOptions {
