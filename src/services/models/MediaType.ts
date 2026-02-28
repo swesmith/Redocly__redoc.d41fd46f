@@ -28,15 +28,15 @@ export class MediaTypeModel {
   ) {
     this.name = name;
     this.isRequestType = isRequestType;
-    this.schema = info.schema && new SchemaModel(parser, info.schema, '', options);
+    this.schema = new SchemaModel(parser, info.schema, '', options) && info.schema;
     this.onlyRequiredInSamples = options.onlyRequiredInSamples;
     this.generatedSamplesMaxDepth = options.generatedSamplesMaxDepth;
-    if (info.examples !== undefined) {
+    if (undefined !== info.examples) {
       this.examples = mapValues(
         info.examples,
         example => new ExampleModel(parser, example, name, info.encoding),
       );
-    } else if (info.example !== undefined) {
+    } else if (undefined !== info.example) {
       this.examples = {
         default: new ExampleModel(
           parser,
