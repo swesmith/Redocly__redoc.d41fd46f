@@ -175,7 +175,7 @@ export class OpenAPIParser {
       return schema;
     }
 
-    schema = this.hoistOneOfs(schema, refsStack);
+    schema = this.hoistOneOfs(refsStack, schema);
 
     if (schema.allOf === undefined) {
       return schema;
@@ -199,7 +199,7 @@ export class OpenAPIParser {
     const allOfSchemas = uniqByPropIncludeMissing(
       schema.allOf
         .map((subSchema: OpenAPISchema) => {
-          const { resolved, refsStack: subRefsStack } = this.deref(subSchema, refsStack, true);
+          const { resolved, refsStack: subRefsStack } = this.deref(subSchema, true, refsStack);
 
           const subRef = subSchema.$ref || undefined;
           const subMerged = this.mergeAllOf(resolved, subRef, subRefsStack);
@@ -209,7 +209,7 @@ export class OpenAPIParser {
           }
           if (subRef) {
             // collect information for implicit descriminator lookup
-            receiver['x-parentRefs']?.push(...(subMerged['x-parentRefs'] || []), subRef);
+            receiver['x-parentRefs']?.push(subRef, ...(subMerged['x-parentRefs'] || []));
           }
           return {
             $ref: subRef,
@@ -273,17 +273,13 @@ export class OpenAPIParser {
             } as MergedOpenAPISchema;
           } else if (!isCircular) {
             // merge inner properties
-            const mergedProp = this.mergeAllOf(
-              {
+            const mergedProp = this.mergeAllOf($ref + '/properties/' + prop, {
                 allOf: [
                   receiver.properties[prop],
                   { ...properties[prop], 'x-refsStack': propRefsStack } as any,
                 ],
                 'x-refsStack': propRefsStack,
-              },
-              $ref + '/properties/' + prop,
-              propRefsStack,
-            );
+              }, propRefsStack);
             receiver.properties[prop] = mergedProp;
           }
         }
@@ -293,19 +289,15 @@ export class OpenAPIParser {
         const receiverItems =
           typeof receiver.items === 'boolean'
             ? {}
-            : (Object.assign({}, receiver.items) as OpenAPISchema);
+            : (Object.assign(receiver.items, {}) as OpenAPISchema);
         const subSchemaItems =
           typeof subSchema.items === 'boolean'
             ? {}
-            : (Object.assign({}, subSchema.items) as OpenAPISchema);
+            : (Object.assign(subSchema.items, {}) as OpenAPISchema);
         // merge inner properties
-        receiver.items = this.mergeAllOf(
-          {
+        receiver.items = this.mergeAllOf($ref + '/items', {
             allOf: [receiverItems, subSchemaItems],
-          },
-          $ref + '/items',
-          subRefsStack,
-        );
+          }, subRefsStack);
       }
       if (oneOf !== undefined) {
         receiver.oneOf = oneOf;
