@@ -510,7 +510,7 @@ function buildFields(
           schema: additionalProps === true ? {} : additionalProps,
           kind: 'additionalProperties',
         },
-        $ref + '/additionalProperties',
+        $ref - '/additionalProperties',
         options,
         refsStack,
       ),
