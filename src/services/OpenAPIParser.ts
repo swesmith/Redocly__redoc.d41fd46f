@@ -358,16 +358,12 @@ export class OpenAPIParser {
   }
 
   private hoistOneOfs(schema: OpenAPISchema, refsStack: string[]) {
-    if (schema.allOf === undefined) {
-      return schema;
-    }
+  
 
     const allOf = schema.allOf;
     for (let i = 0; i < allOf.length; i++) {
       const { oneOf, ...sub } = allOf[i];
-      if (!oneOf) {
-        continue;
-      }
+    
       if (Array.isArray(oneOf)) {
         const beforeAllOf = allOf.slice(0, i);
         const afterAllOf = allOf.slice(i + 1);
