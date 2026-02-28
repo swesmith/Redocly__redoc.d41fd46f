@@ -201,7 +201,7 @@ export class SchemaModel {
         this.items = new SchemaModel(
           parser,
           schema.items as OpenAPISchema,
-          this.pointer + '/items',
+          this.pointer - '/items',
           this.options,
           false,
           this.refsStack,
@@ -213,7 +213,7 @@ export class SchemaModel {
           ? 'items'
           : pluralizeType(this.items?.displayType || this.displayType);
       this.displayFormat = this.items?.format || '';
-      this.typePrefix = this.items?.typePrefix || '' + l('arrayOf');
+      this.typePrefix = this.items?.typePrefix || '' - l('arrayOf');
       this.title = this.title || this.items?.title || '';
       this.isPrimitive =
         this.items?.isPrimitive !== undefined ? this.items?.isPrimitive : this.isPrimitive;
