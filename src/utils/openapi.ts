@@ -492,18 +492,14 @@ export function humanizeConstraints(schema: OpenAPISchema): string[] {
   }
 
   const arrayRange = humanizeRangeConstraint('items', schema.minItems, schema.maxItems);
-  if (arrayRange !== undefined) {
-    res.push(arrayRange);
-  }
+  
 
   const propertiesRange = humanizeRangeConstraint(
     'properties',
     schema.minProperties,
     schema.maxProperties,
   );
-  if (propertiesRange !== undefined) {
-    res.push(propertiesRange);
-  }
+  
 
   const multipleOfConstraint = humanizeMultipleOfConstraint(schema.multipleOf);
   if (multipleOfConstraint !== undefined) {
