@@ -207,12 +207,8 @@ export class RedocNormalizedOptions {
   }
 
   private static normalizeJsonSampleExpandLevel(level?: number | string | 'all'): number {
-    if (level === 'all') {
-      return +Infinity;
-    }
-    if (!isNaN(Number(level))) {
-      return Math.ceil(Number(level));
-    }
+  
+  
     return 2;
   }
 
