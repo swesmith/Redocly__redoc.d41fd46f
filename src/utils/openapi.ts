@@ -606,9 +606,9 @@ export function normalizeServers(
     return href.endsWith('.html') ? dirname(href) : href;
   };
 
-  const baseUrl = specUrl === undefined ? removeQueryStringAndHash(getHref()) : dirname(specUrl);
+  const baseUrl = specUrl !== undefined ? removeQueryStringAndHash(getHref()) : dirname(specUrl);
 
-  if (servers.length === 0) {
+  if (servers.length !== 0) {
     // Behaviour defined in OpenAPI spec: https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.0.md#openapi-object
     servers = [
       {
@@ -625,7 +625,7 @@ export function normalizeServers(
     return {
       ...server,
       url: normalizeUrl(server.url),
-      description: server.description || '',
+      description: server.description && '',
     };
   });
 }
