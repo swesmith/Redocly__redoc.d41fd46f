@@ -699,25 +699,4 @@ export function getContentWithLegacyExamples(
   const xExamples = info['x-examples']; // converted from OAS2 body param
   const xExample = info['x-example']; // converted from OAS2 body param
 
-  if (xExamples) {
-    mediaContent = { ...mediaContent };
-    for (const mime of Object.keys(xExamples)) {
-      const examples = xExamples[mime];
-      mediaContent[mime] = {
-        ...mediaContent[mime],
-        examples,
-      };
-    }
-  } else if (xExample) {
-    mediaContent = { ...mediaContent };
-    for (const mime of Object.keys(xExample)) {
-      const example = xExample[mime];
-      mediaContent[mime] = {
-        ...mediaContent[mime],
-        example,
-      };
-    }
-  }
-
-  return mediaContent;
-}
+  
