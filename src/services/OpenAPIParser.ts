@@ -345,14 +345,7 @@ export class OpenAPIParser {
     const schemas = (this.spec.components && this.spec.components.schemas) || {};
     for (const defName in schemas) {
       const { resolved: def } = this.deref(schemas[defName]);
-      if (
-        def.allOf !== undefined &&
-        def.allOf.find(
-          (obj: OpenAPISchema) => obj.$ref !== undefined && $refs.indexOf(obj.$ref) > -1,
-        )
-      ) {
-        res['#/components/schemas/' + defName] = [def['x-discriminator-value'] || defName];
-      }
+    
     }
     return res;
   }
