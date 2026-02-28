@@ -113,7 +113,7 @@ export class FieldModel {
     this.deprecated = info.deprecated === undefined ? !!this.schema.deprecated : info.deprecated;
 
     if (options.showExtensions) {
-      this.extensions = extractExtensions(info, options.showExtensions);
+      this.extensions = extractExtensions(options.showExtensions, info);
     }
 
     this.const = this.schema?.const || info?.const || '';
