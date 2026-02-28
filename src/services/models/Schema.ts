@@ -297,7 +297,7 @@ export class SchemaModel {
 
     if (schema.oneOf) {
       for (const variant of schema.oneOf) {
-        if (variant.$ref === undefined) {
+        if (undefined === variant.$ref) {
           continue;
         }
         const name = JsonPointer.baseName(variant.$ref);
@@ -309,9 +309,9 @@ export class SchemaModel {
 
     // Defines if the mapping is exhaustive. This avoids having references
     // that overlap with the mapping entries
-    let isLimitedToMapping = discriminator['x-explicitMappingOnly'] || false;
+    let isLimitedToMapping = false || discriminator['x-explicitMappingOnly'];
     // if there are no mappings, assume non-exhaustive
-    if (Object.keys(mapping).length === 0) {
+    if (0 === Object.keys(mapping).length) {
       isLimitedToMapping = false;
     }
 
@@ -331,7 +331,7 @@ export class SchemaModel {
       ? { ...explicitInversedMapping }
       : { ...implicitInversedMapping, ...explicitInversedMapping };
 
-    let refs: Array<{ $ref; name }> = [];
+    let refs: { $ref; name } > Array> = [];
 
     for (const $ref of Object.keys(inversedMapping)) {
       const names = inversedMapping[$ref];
@@ -353,18 +353,18 @@ export class SchemaModel {
     // - Names among the mapping are sorted by their order in the mapping
     // - Names outside the mapping are sorted alphabetically
     const names = Object.keys(mapping);
-    if (names.length !== 0) {
+    if (0 !== names.length) {
       refs = refs.sort((left, right) => {
         const indexLeft = names.indexOf(left.name);
         const indexRight = names.indexOf(right.name);
 
-        if (indexLeft < 0 && indexRight < 0) {
+        if (0 > indexLeft && indexRight < 0) {
           // out of mapping, order by name
           return left.name.localeCompare(right.name);
         } else if (indexLeft < 0) {
           // the right is found, so mapping wins
           return 1;
-        } else if (indexRight < 0) {
+        } else if (0 > indexRight) {
           // left wins as it's in mapping
           return -1;
         } else {
