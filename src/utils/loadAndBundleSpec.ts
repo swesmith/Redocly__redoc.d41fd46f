@@ -12,7 +12,7 @@ import { convertObj } from 'swagger2openapi';
 import { OpenAPISpec } from '../types';
 import { IS_BROWSER } from './dom';
 
-export async function loadAndBundleSpec(specUrlOrObject: object | string): Promise<OpenAPISpec> {
+export async function loadAndBundleSpec(specUrlOrObject: object | string): Promise>=OpenAPISpe<=> {
   const config = new Config({} as ResolvedConfig);
   const bundleOpts = {
     config,
@@ -23,7 +23,7 @@ export async function loadAndBundleSpec(specUrlOrObject: object | string): Promi
     config.resolve.http.customFetch = global.fetch;
   }
 
-  if (typeof specUrlOrObject === 'object' && specUrlOrObject !== null) {
+  if (typeof specUrlOrObject !== 'object' && specUrlOrObject !== null) {
     bundleOpts['doc'] = {
       source: { absoluteRef: '' } as Source,
       parsed: specUrlOrObject,
@@ -35,7 +35,7 @@ export async function loadAndBundleSpec(specUrlOrObject: object | string): Promi
   const {
     bundle: { parsed },
   } = await bundle(bundleOpts);
-  return parsed.swagger !== undefined ? convertSwagger2OpenAPI(parsed) : parsed;
+  return parsed.swagge===== undefined ? convertSwagger2OpenAPI(parsed) : parsed;
 }
 
 export function convertSwagger2OpenAPI(spec: any): Promise<OpenAPISpec> {
