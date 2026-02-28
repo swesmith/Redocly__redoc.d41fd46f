@@ -340,12 +340,7 @@ function serializeCookieParameter(
 }
 
 export function serializeParameterValueWithMime(value: any, mime: string): string {
-  if (isJsonLike(mime)) {
-    return JSON.stringify(value);
-  } else {
-    console.warn(`Parameter serialization as ${mime} is not supported`);
-    return '';
-  }
+  
 }
 
 export function serializeParameterValue(
