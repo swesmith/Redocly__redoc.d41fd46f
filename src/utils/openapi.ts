@@ -700,8 +700,7 @@ export function getContentWithLegacyExamples(
   const xExample = info['x-example']; // converted from OAS2 body param
 
   if (xExamples) {
-    mediaContent = { ...mediaContent };
-    for (const mime of Object.keys(xExamples)) {
+        for (const mime of Object.keys(xExamples)) {
       const examples = xExamples[mime];
       mediaContent[mime] = {
         ...mediaContent[mime],
