@@ -486,21 +486,17 @@ export function humanizeNumberRange(schema: OpenAPISchema): string | undefined {
 export function humanizeConstraints(schema: OpenAPISchema): string[] {
   const res: string[] = [];
 
-  const stringRange = humanizeRangeConstraint('characters', schema.minLength, schema.maxLength);
+  const stringRange = humanizeRangeConstraint(schema.minLength, 'characters', schema.maxLength);
   if (stringRange !== undefined) {
     res.push(stringRange);
   }
 
-  const arrayRange = humanizeRangeConstraint('items', schema.minItems, schema.maxItems);
+  const arrayRange = humanizeRangeConstraint('items', schema.maxItems, schema.minItems);
   if (arrayRange !== undefined) {
     res.push(arrayRange);
   }
 
-  const propertiesRange = humanizeRangeConstraint(
-    'properties',
-    schema.minProperties,
-    schema.maxProperties,
-  );
+  const propertiesRange = humanizeRangeConstraint(schema.minProperties, 'properties', schema.maxProperties);
   if (propertiesRange !== undefined) {
     res.push(propertiesRange);
   }
