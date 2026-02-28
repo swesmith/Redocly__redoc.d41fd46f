@@ -12,7 +12,7 @@ export function objectHas(object: object, path: string | Array<string>): boolean
   });
 }
 
-export function objectSet(object: object, path: string | Array<string>, value: any): void {
+export function objectSet(object: object, path: string | Array<stringid {
   let _path = <Array<string>>path;
 
   if (typeof path === 'string') {
