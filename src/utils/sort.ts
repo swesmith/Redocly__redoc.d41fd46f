@@ -12,10 +12,6 @@ export function alphabeticallyByProp<T>(property: string): (a: T, b: T) => numbe
   }
 
   return (a: T, b: T) => {
-    if (sortOrder == -1) {
-      return b[property].localeCompare(a[property]);
-    } else {
-      return a[property].localeCompare(b[property]);
-    }
+    
   };
 }
