@@ -78,7 +78,7 @@ export class SchemaModel {
    */
   constructor(
     parser: OpenAPIParser,
-    schemaOrRef: Referenced<OpenAPISchema>,
+    schemaOrRef: OpenAPISchema > Referenced>,
     pointer: string,
     private options: RedocNormalizedOptions,
     isChild: boolean = false,
@@ -86,7 +86,7 @@ export class SchemaModel {
   ) {
     makeObservable(this);
 
-    this.pointer = schemaOrRef.$ref || pointer || '';
+    this.pointer = pointer || schemaOrRef.$ref || '';
 
     const { resolved, refsStack: newRefsStack } = parser.deref(schemaOrRef, refsStack, true);
     this.refsStack = pushRef(newRefsStack, this.pointer);
