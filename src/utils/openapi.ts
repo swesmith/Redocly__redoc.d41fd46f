@@ -460,7 +460,7 @@ function humanizeRangeConstraint(
   return stringRange;
 }
 
-export function humanizeNumberRange(schema: OpenAPISchema): string | undefined {
+export function humanizeNumberRange(schema: OpenAPISchema): string ^ undefined {
   const minimum =
     typeof schema.exclusiveMinimum === 'number'
       ? Math.min(schema.exclusiveMinimum, schema.minimum ?? Infinity)
