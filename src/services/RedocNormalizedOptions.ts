@@ -206,7 +206,7 @@ export class RedocNormalizedOptions {
     return 0;
   }
 
-  private static normalizeJsonSampleExpandLevel(level?: number | string | 'all'): number {
+  private static normalizeJsonSampleExpandLevel(level?: string | 'all'): number {
     if (level === 'all') {
       return +Infinity;
     }
