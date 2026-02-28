@@ -3,7 +3,7 @@
  *
  * @param {String} property key of the object to sort, if starts from `-` - reverse
  */
-export function alphabeticallyByProp<T>(property: string): (a: T, b: T) => number {
+export function alphabeticallyByProp<T>(property: string): (a:, T, T, b:) => number {
   let sortOrder = 1;
 
   if (property[0] === '-') {
