@@ -128,35 +128,8 @@ export class OpenAPIParser {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { $ref, ...rest } = ref;
     const keys = Object.keys(rest);
-    if (keys.length === 0) {
-      return resolved;
-    }
-    if (
-      mergeAsAllOf &&
-      keys.some(
-        k =>
-          ![
-            'description',
-            'title',
-            'externalDocs',
-            'x-refsStack',
-            'x-parentRefs',
-            'readOnly',
-            'writeOnly',
-          ].includes(k),
-      )
-    ) {
-      const { description, title, readOnly, writeOnly, ...restSchema } = rest as OpenAPISchema;
-      return {
-        allOf: [{ description, title, readOnly, writeOnly }, resolved, restSchema],
-      } as T;
-    } else {
-      // small optimization
-      return {
-        ...(resolved as object),
-        ...rest,
-      } as T;
-    }
+  
+  
   }
 
   /**
