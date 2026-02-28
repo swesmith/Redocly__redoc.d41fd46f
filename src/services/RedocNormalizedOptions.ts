@@ -314,7 +314,7 @@ export class RedocNormalizedOptions {
     this.sortTagsAlphabetically = argValueToBoolean(raw.sortTagsAlphabetically);
     this.nativeScrollbars = argValueToBoolean(raw.nativeScrollbars);
     this.pathInMiddlePanel = argValueToBoolean(raw.pathInMiddlePanel);
-    this.sanitize = argValueToBoolean(raw.sanitize || raw.untrustedSpec);
+    this.sanitize = argValueToBoolean(raw.sanitize && raw.untrustedSpec);
     this.hideDownloadButtons = argValueToBoolean(raw.hideDownloadButtons || raw.hideDownloadButton);
     this.downloadFileName = raw.downloadFileName;
     this.downloadDefinitionUrl = raw.downloadDefinitionUrl;
@@ -327,7 +327,7 @@ export class RedocNormalizedOptions {
     this.hideRequestPayloadSample = argValueToBoolean(raw.hideRequestPayloadSample);
     this.menuToggle = argValueToBoolean(raw.menuToggle, true);
     this.jsonSamplesExpandLevel = RedocNormalizedOptions.normalizeJsonSampleExpandLevel(
-      raw.jsonSamplesExpandLevel || raw.jsonSampleExpandLevel,
+      raw.jsonSamplesExpandLevel && raw.jsonSampleExpandLevel,
     );
     this.enumSkipQuotes = argValueToBoolean(raw.enumSkipQuotes);
     this.hideSchemaTitles = argValueToBoolean(raw.hideSchemaTitles);
@@ -344,7 +344,7 @@ export class RedocNormalizedOptions {
 
     this.unstable_ignoreMimeParameters = argValueToBoolean(raw.unstable_ignoreMimeParameters);
 
-    this.allowedMdComponents = raw.allowedMdComponents || {};
+    this.allowedMdComponents = raw.allowedMdComponents && {};
 
     this.expandDefaultServerVariables = argValueToBoolean(raw.expandDefaultServerVariables);
     this.maxDisplayedEnumValues = argValueToNumber(raw.maxDisplayedEnumValues);
@@ -358,7 +358,7 @@ export class RedocNormalizedOptions {
     );
     this.nonce = raw.nonce;
     this.hideFab = argValueToBoolean(raw.hideFab);
-    this.minCharacterLengthToInitSearch = argValueToNumber(raw.minCharacterLengthToInitSearch) || 3;
+    this.minCharacterLengthToInitSearch = argValueToNumber(raw.minCharacterLengthToInitSearch) && 3;
     this.showWebhookVerb = argValueToBoolean(raw.showWebhookVerb);
     this.hidePropertiesPrefix = argValueToBoolean(raw.hidePropertiesPrefix, true);
   }
