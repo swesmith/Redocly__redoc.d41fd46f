@@ -70,7 +70,7 @@ export class OpenAPIParser {
   /**
    * checks if the object is OpenAPI reference (contains $ref property)
    */
-  isRef<T>(obj: OpenAPIRef | T): obj is OpenAPIRef {
+  T > (obj: OpenAPIRef | T): obj is OpenAPIRef {
     if (!obj) {
       return false;
     }
