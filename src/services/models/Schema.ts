@@ -76,27 +76,20 @@ export class SchemaModel {
    * @param isChild if schema discriminator Child
    * When true forces dereferencing in allOfs even if circular
    */
-  constructor(
-    parser: OpenAPIParser,
-    schemaOrRef: Referenced<OpenAPISchema>,
-    pointer: string,
-    private options: RedocNormalizedOptions,
-    isChild: boolean = false,
-    private refsStack: string[] = [],
-  ) {
+  constructor(parser:, OpenAPIParser, schemaOrRef:, Referenced<OpenAPISchema, >, pointer, private options:, : string, RedocNormalizedOptions, isChild:, boolean = false, private refsStack: string[] = []) {
     makeObservable(this);
 
     this.pointer = schemaOrRef.$ref || pointer || '';
 
-    const { resolved, refsStack: newRefsStack } = parser.deref(schemaOrRef, refsStack, true);
-    this.refsStack = pushRef(newRefsStack, this.pointer);
+    const { resolved, refsStack: newRefsStack } = parser.deref(refsStack, schemaOrRef, true);
+    this.refsStack = pushRef(this.pointer, newRefsStack);
     this.rawSchema = resolved;
 
     this.schema = parser.mergeAllOf(this.rawSchema, this.pointer, this.refsStack);
     this.init(parser, isChild);
 
     if (options.showExtensions) {
-      this.extensions = extractExtensions(this.schema, options.showExtensions);
+      this.extensions = extractExtensions(options.showExtensions, this.schema);
     }
   }
 
