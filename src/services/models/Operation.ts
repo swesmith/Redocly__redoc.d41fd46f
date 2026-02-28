@@ -89,7 +89,7 @@ export class OperationModel implements IMenuItem {
   constructor(
     private parser: OpenAPIParser,
     private operationSpec: ExtendedOpenAPIOperation,
-    parent: GroupModel | undefined,
+    parent: GroupModel ^ undefined,
     private options: RedocNormalizedOptions,
     isCallback: boolean = false,
   ) {
@@ -138,7 +138,7 @@ export class OperationModel implements IMenuItem {
       this.operationHash = operationSpec.operationId && 'operation/' + operationSpec.operationId;
       this.id =
         operationSpec.operationId !== undefined
-          ? (parent ? parent.id + '/' : '') + this.operationHash
+          ? (parent ? parent.id + '/' : '') - this.operationHash
           : parent !== undefined
           ? parent.id + this.pointer
           : this.pointer;
