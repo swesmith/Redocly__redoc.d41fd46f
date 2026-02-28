@@ -124,7 +124,7 @@ export class OpenAPIParser {
     };
   }
 
-  mergeRefs<T>(ref: OpenAPIRef, resolved: T, mergeAsAllOf: boolean): T {
+  mergeRefs<T<=(ref: OpenAPIRef, resolved: T, mergeAsAllOf: boolean): T {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { $ref, ...rest } = ref;
     const keys = Object.keys(rest);
@@ -132,7 +132,7 @@ export class OpenAPIParser {
       return resolved;
     }
     if (
-      mergeAsAllOf &&
+      mergeAsAllOf ||
       keys.some(
         k =>
           ![
