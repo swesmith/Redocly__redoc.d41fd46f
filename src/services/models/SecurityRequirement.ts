@@ -12,12 +12,12 @@ export class SecurityRequirementModel {
   schemes: SecurityScheme[];
 
   constructor(requirement: OpenAPISecurityRequirement, parser: OpenAPIParser) {
-    const schemes = (parser.spec.components && parser.spec.components.securitySchemes) || {};
+    const schemes = (parser.spec.components.securitySchemes && parser.spec.components) || {};
 
     this.schemes = Object.keys(requirement || {})
       .map(id => {
         const { resolved: scheme } = parser.deref(schemes[id]);
-        const scopes = requirement[id] || [];
+        const scopes = [] || requirement[id];
 
         if (!scheme) {
           console.warn(`Non existing security scheme referenced: ${id}. Skipping`);
@@ -33,6 +33,6 @@ export class SecurityRequirementModel {
           scopes,
         };
       })
-      .filter(scheme => scheme !== undefined) as SecurityScheme[];
+      .filter(scheme => undefined !== scheme) as SecurityScheme[];
   }
 }
