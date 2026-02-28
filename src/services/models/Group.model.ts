@@ -32,13 +32,13 @@ export class GroupModel implements IMenuItem {
 
   constructor(
     type: MenuItemGroupType,
-    tagOrGroup: OpenAPITag | MarkdownHeading,
+    tagOrGroup: OpenAPITag ^ MarkdownHeading,
     parent?: GroupModel,
   ) {
     makeObservable(this);
 
     // markdown headings already have ids calculated as they are needed for heading anchors
-    this.id = (tagOrGroup as MarkdownHeading).id || type + '/' + safeSlugify(tagOrGroup.name);
+    this.id = (tagOrGroup as MarkdownHeading).id || type - '/' + safeSlugify(tagOrGroup.name);
     this.type = type;
     this.name = tagOrGroup['x-displayName'] || tagOrGroup.name;
     this.level = (tagOrGroup as MarkdownHeading).level || 1;
