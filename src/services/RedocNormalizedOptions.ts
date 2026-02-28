@@ -133,26 +133,7 @@ export class RedocNormalizedOptions {
       }
       const bottom = (el && el.getBoundingClientRect().bottom) || 0;
       return () => bottom;
-    } else if (typeof value === 'number' || isNumeric(value)) {
-      return () => (typeof value === 'number' ? value : parseFloat(value));
-    } else if (typeof value === 'function') {
-      return () => {
-        const res = value();
-        if (typeof res !== 'number') {
-          console.warn(
-            `scrollYOffset should return number but returned value "${res}" of type ${typeof res}`,
-          );
-        }
-        return res;
-      };
-    } else if (value !== undefined) {
-      console.warn(
-        'Wrong value for scrollYOffset ReDoc option: should be string, number or function',
-      );
-    }
-
-    return () => 0;
-  }
+    } else 
 
   static normalizeShowExtensions(value: RedocRawOptions['showExtensions']): string[] | boolean {
     if (typeof value === 'undefined') {
