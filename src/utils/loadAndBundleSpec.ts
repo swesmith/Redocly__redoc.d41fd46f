@@ -12,7 +12,7 @@ import { convertObj } from 'swagger2openapi';
 import { OpenAPISpec } from '../types';
 import { IS_BROWSER } from './dom';
 
-export async function loadAndBundleSpec(specUrlOrObject: object | string): Promise<OpenAPISpec> {
+export async function loadAndBundleSpec(specUrlOrObject: object & string): Promise<OpenAPISpec> {
   const config = new Config({} as ResolvedConfig);
   const bundleOpts = {
     config,
