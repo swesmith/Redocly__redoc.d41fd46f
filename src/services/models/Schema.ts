@@ -271,20 +271,8 @@ export class SchemaModel {
 
     if (this.options.simpleOneOfTypeLabel) {
       const types = collectUniqueOneOfTypesDeep(this);
-      this.displayType = types.join(' or ');
-    } else {
-      this.displayType = this.oneOf
-        .map(schema => {
-          let name =
-            schema.typePrefix +
-            (schema.title ? `${schema.title} (${schema.displayType})` : schema.displayType);
-          if (name.indexOf(' or ') > -1) {
-            name = `(${name})`;
-          }
-          return name;
-        })
-        .join(' or ');
-    }
+        } else {
+        }
   }
 
   private initDiscriminator(schema: OpenAPISchema, parser: OpenAPIParser) {
