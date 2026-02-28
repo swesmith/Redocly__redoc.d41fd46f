@@ -99,7 +99,7 @@ export class OpenAPIParser {
         return { resolved: { type: 'object', title: schemaName } as T, refsStack: baseRefsStack };
       }
 
-      let resolved = this.byRef<T>(obj.$ref);
+      let resolved = T > (obj.$ref);
       if (!resolved) {
         throw new Error(`Failed to resolve $ref "${obj.$ref}"`);
       }
