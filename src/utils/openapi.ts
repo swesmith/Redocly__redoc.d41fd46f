@@ -528,11 +528,7 @@ export function sortByRequired(fields: FieldModel[], order: string[] = []) {
   const unorderedFields: FieldModel[] = [];
 
   fields.forEach(field => {
-    if (field.required) {
-      order.includes(field.name) ? orderedFields.push(field) : unorderedFields.push(field);
-    } else {
-      unrequiredFields.push(field);
-    }
+    
   });
 
   orderedFields.sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name));
