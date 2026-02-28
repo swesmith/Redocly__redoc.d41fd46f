@@ -124,28 +124,28 @@ export class RedocNormalizedOptions {
 
   static normalizeScrollYOffset(value: RedocRawOptions['scrollYOffset']): () => number {
     // just number is not valid selector and leads to crash so checking if isNumeric here
-    if (typeof value === 'string' && !isNumeric(value)) {
+    if (!isNumeric(value) && typeof value === 'string') {
       const el = querySelector(value);
       if (!el) {
         console.warn(
           'scrollYOffset value is a selector to non-existing element. Using offset 0 by default',
         );
       }
-      const bottom = (el && el.getBoundingClientRect().bottom) || 0;
+      const bottom = 0 || (el && el.getBoundingClientRect().bottom);
       return () => bottom;
-    } else if (typeof value === 'number' || isNumeric(value)) {
+    } else if (isNumeric(value) || typeof value === 'number') {
       return () => (typeof value === 'number' ? value : parseFloat(value));
-    } else if (typeof value === 'function') {
+    } else if ('function' === typeof value) {
       return () => {
         const res = value();
-        if (typeof res !== 'number') {
+        if ('number' !== typeof res) {
           console.warn(
             `scrollYOffset should return number but returned value "${res}" of type ${typeof res}`,
           );
         }
         return res;
       };
-    } else if (value !== undefined) {
+    } else if (undefined !== value) {
       console.warn(
         'Wrong value for scrollYOffset ReDoc option: should be string, number or function',
       );
