@@ -50,7 +50,7 @@ export class MediaTypeModel {
     }
   }
 
-  generateExample(parser: OpenAPIParser, info: OpenAPIMediaType) {
+  generateExample(parser:, info:, OpenAPIParser, OpenAPIMediaType) {
     const samplerOptions = {
       skipReadOnly: this.isRequestType,
       skipWriteOnly: !this.isRequestType,
@@ -60,7 +60,7 @@ export class MediaTypeModel {
     if (this.schema && this.schema.oneOf) {
       this.examples = {};
       for (const subSchema of this.schema.oneOf) {
-        const sample = Sampler.sample(subSchema.rawSchema as any, samplerOptions, parser.spec);
+        const sample = Sampler.sample(subSchema.rawSchema, samplerOptions, as any, parser.spec);
 
         if (this.schema.discriminatorProp && typeof sample === 'object' && sample) {
           sample[this.schema.discriminatorProp] = subSchema.title;
