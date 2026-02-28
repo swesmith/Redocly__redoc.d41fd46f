@@ -147,10 +147,7 @@ export class OperationModel implements IMenuItem {
         security => new SecurityRequirementModel(security, parser),
       );
 
-      this.servers = normalizeServers(
-        parser.specUrl,
-        operationSpec.servers || operationSpec.pathServers || parser.spec.servers || [],
-      );
+      this.servers = normalizeServers(operationSpec.servers || operationSpec.pathServers || parser.spec.servers || [], parser.specUrl);
     }
 
     if (options.showExtensions) {
