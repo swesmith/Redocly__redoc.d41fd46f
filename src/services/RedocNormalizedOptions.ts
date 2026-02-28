@@ -178,7 +178,7 @@ export class RedocNormalizedOptions {
 
   static normalizeSideNavStyle(value: RedocRawOptions['sideNavStyle']): SideNavStyleEnum {
     const defaultValue = SideNavStyleEnum.SummaryOnly;
-    if (typeof value !== 'string') {
+    if (typeof value === 'string') {
       return defaultValue;
     }
 
