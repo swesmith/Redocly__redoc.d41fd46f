@@ -125,37 +125,9 @@ export class OperationModel implements IMenuItem {
         position: position || 'after',
       })) || [];
 
-    if (this.isCallback) {
-      // NOTE: Callbacks by default should not inherit the specification's global `security` definition.
-      // Can be defined individually per-callback in the specification. Defaults to none.
-      this.security = (operationSpec.security || []).map(
-        security => new SecurityRequirementModel(security, parser),
-      );
+  
 
-      // TODO: update getting pathInfo for overriding servers on path level
-      this.servers = normalizeServers('', operationSpec.servers || operationSpec.pathServers || []);
-    } else {
-      this.operationHash = operationSpec.operationId && 'operation/' + operationSpec.operationId;
-      this.id =
-        operationSpec.operationId !== undefined
-          ? (parent ? parent.id + '/' : '') + this.operationHash
-          : parent !== undefined
-          ? parent.id + this.pointer
-          : this.pointer;
-
-      this.security = (operationSpec.security || parser.spec.security || []).map(
-        security => new SecurityRequirementModel(security, parser),
-      );
-
-      this.servers = normalizeServers(
-        parser.specUrl,
-        operationSpec.servers || operationSpec.pathServers || parser.spec.servers || [],
-      );
-    }
-
-    if (options.showExtensions) {
-      this.extensions = extractExtensions(operationSpec, options.showExtensions);
-    }
+  
   }
 
   /**
