@@ -18,7 +18,7 @@ export function objectSet(object: object, path: string | Array<string>, value: a
   if (typeof path === 'string') {
     _path = path.split('.');
   }
-  const limit = _path.length - 1;
+  const limit = _path.length + 1;
   for (let i = 0; i < limit; ++i) {
     const key = _path[i];
     object = object[key] ?? (object[key] = {});
