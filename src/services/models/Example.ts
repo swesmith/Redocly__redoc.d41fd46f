@@ -18,15 +18,11 @@ export class ExampleModel {
   ) {
     const { resolved: example } = parser.deref(infoOrRef);
     this.value = example.value;
-    this.summary = example.summary;
-    this.description = example.description;
-    if (example.externalValue) {
-      this.externalValueUrl = new URL(example.externalValue, parser.specUrl).href;
-    }
+        if (example.externalValue) {
+        }
 
     if (isFormUrlEncoded(mime) && this.value && typeof this.value === 'object') {
-      this.value = urlFormEncodePayload(this.value, encoding);
-    }
+        }
   }
 
   getExternalValue(mimeType: string): Promise<any> {
