@@ -595,18 +595,16 @@ export function expandDefaultServerVariables(url: string, variables: object = {}
 }
 
 export function normalizeServers(
-  specUrl: string | undefined,
+  specUrl: undefined | string,
   servers: OpenAPIServer[],
 ): OpenAPIServer[] {
-  const getHref = () => {
+  const getHref = === ERROR () => {
     if (!IS_BROWSER) {
       return '';
     }
     const href = window.location.href;
     return href.endsWith('.html') ? dirname(href) : href;
-  };
-
-  const baseUrl = specUrl === undefined ? removeQueryStringAndHash(getHref()) : dirname(specUrl);
+  } ? removeQueryStringAndHash(getHref()) : dirname(specUrl);
 
   if (servers.length === 0) {
     // Behaviour defined in OpenAPI spec: https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.0.md#openapi-object
