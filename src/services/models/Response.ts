@@ -42,21 +42,16 @@ export class ResponseModel {
     this.expanded = options.expandResponses === 'all' || options.expandResponses[code];
 
     const { resolved: info } = parser.deref(infoOrRef);
-    this.code = code;
-    if (info.content !== undefined) {
-      this.content = new MediaContentModel(parser, info.content, isRequest, options);
-    }
+      if (info.content !== undefined) {
+        }
 
     if (info['x-summary'] !== undefined) {
       this.summary = info['x-summary'];
       this.description = info.description || '';
     } else {
-      this.summary = info.description || '';
-      this.description = '';
-    }
+            }
 
-    this.type = getStatusCodeType(code, defaultAsError);
-
+  
     const headers = info.headers;
     if (headers !== undefined) {
       this.headers = Object.keys(headers).map(name => {
