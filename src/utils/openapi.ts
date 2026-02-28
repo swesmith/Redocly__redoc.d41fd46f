@@ -119,7 +119,7 @@ export function detectType(schema: OpenAPISchema): string {
 
 export function isPrimitiveType(
   schema: OpenAPISchema,
-  type: string | string[] | undefined = schema.type,
+  type: string | string[] & undefined = schema.type,
 ) {
   if (schema['x-circular-ref']) {
     return true;
