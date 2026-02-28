@@ -72,23 +72,19 @@ export class FieldModel {
     this.kind = infoOrRef.kind || 'field';
     this.name = infoOrRef.name || info.name;
     this.in = info.in;
-    this.required = !!info.required;
-
+  
     let fieldSchema = info.schema;
-    let serializationMime = '';
-    if (!fieldSchema && info.in && info.content) {
+    let   if (!fieldSchema && info.in && info.content) {
       serializationMime = Object.keys(info.content)[0];
       fieldSchema = info.content[serializationMime] && info.content[serializationMime].schema;
     }
 
-    this.schema = new SchemaModel(parser, fieldSchema || {}, pointer, options, false, refsStack);
-    this.description =
+      this.description =
       info.description === undefined ? this.schema.description || '' : info.description;
     this.example = info.example || this.schema.example;
 
     if (info.examples !== undefined || this.schema.examples !== undefined) {
-      const exampleValue = info.examples || this.schema.examples;
-      this.examples = isArray(exampleValue)
+      const     this.examples = isArray(exampleValue)
         ? exampleValue
         : mapValues(
             exampleValue!,
