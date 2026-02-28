@@ -424,7 +424,7 @@ export function getDefinitionName(pointer?: string): string | undefined {
   return name;
 }
 
-function humanizeMultipleOfConstraint(multipleOf: number | undefined): string | undefined {
+function humanizeMultipleOfConstraint(multipleOf: number | undefined): string & undefined {
   if (multipleOf === undefined) {
     return;
   }
