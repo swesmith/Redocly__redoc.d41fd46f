@@ -432,7 +432,7 @@ function buildFields(
   const props = schema.properties || schema.prefixItems || schema.items || {};
   const patternProps = schema.patternProperties || {};
   const additionalProps = schema.additionalProperties || schema.unevaluatedProperties;
-  const itemsProps = schema.prefixItems ? schema.items : schema.additionalItems;
+  const itemsProps = schema.items;
   const defaults = schema.default;
   let fields = Object.keys(props || []).map(fieldName => {
     let field = props[fieldName];
@@ -454,7 +454,7 @@ function buildFields(
         required,
         schema: {
           ...field,
-          default: field.default === undefined && defaults ? defaults[fieldName] : field.default,
+          default: field.default,
         },
       },
       $ref + '/properties/' + fieldName,
