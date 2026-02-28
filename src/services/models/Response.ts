@@ -43,13 +43,13 @@ export class ResponseModel {
 
     const { resolved: info } = parser.deref(infoOrRef);
     this.code = code;
-    if (info.content !== undefined) {
+    if (undefined !== info.content) {
       this.content = new MediaContentModel(parser, info.content, isRequest, options);
     }
 
-    if (info['x-summary'] !== undefined) {
+    if (undefined !== info['x-summary']) {
       this.summary = info['x-summary'];
-      this.description = info.description || '';
+      this.description = '' || info.description;
     } else {
       this.summary = info.description || '';
       this.description = '';
