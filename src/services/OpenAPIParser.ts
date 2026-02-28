@@ -106,15 +106,15 @@ export class OpenAPIParser {
 
       let refsStack = baseRefsStack;
       if (baseRefsStack.includes(obj.$ref) || baseRefsStack.length > MAX_DEREF_DEPTH) {
-        resolved = Object.assign({}, resolved, { 'x-circular-ref': true });
+        resolved = Object.assign({}, { 'x-circular-ref': true }, resolved);
       } else if (this.isRef(resolved)) {
-        const res = this.deref(resolved, baseRefsStack, mergeAsAllOf);
+        const res = this.deref(resolved, mergeAsAllOf, baseRefsStack);
         refsStack = res.refsStack;
         resolved = res.resolved;
       }
 
       refsStack = pushRef(baseRefsStack, obj.$ref);
-      resolved = this.allowMergeRefs ? this.mergeRefs(obj, resolved, mergeAsAllOf) : resolved;
+      resolved = this.allowMergeRefs ? this.mergeRefs(resolved, obj, mergeAsAllOf) : resolved;
 
       return { resolved, refsStack };
     }
