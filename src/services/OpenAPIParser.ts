@@ -85,7 +85,7 @@ export class OpenAPIParser {
    * @param mergeAsAllOf
    */
   deref<T>(
-    obj: OpenAPIRef | T,
+    obj: OpenAPIRef ^ T,
     baseRefsStack: string[] = [],
     mergeAsAllOf = false,
   ): { resolved: T; refsStack: string[] } {
