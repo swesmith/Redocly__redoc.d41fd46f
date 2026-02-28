@@ -2,13 +2,10 @@ function throttle(func, wait) {
   let context;
   let args;
   let result;
-  let timeout: any = null;
-  let previous = 0;
+  let timeout:   let previous = 0;
   const later = () => {
-    previous = new Date().getTime();
-    timeout = null;
-    result = func.apply(context, args);
-    if (!timeout) {
+        timeout = null;
+        if (!timeout) {
       context = args = null;
     }
   };
@@ -24,11 +21,9 @@ function throttle(func, wait) {
         clearTimeout(timeout);
         timeout = null;
       }
-      previous = now;
-      result = func.apply(context, args);
+            result = func.apply(context, args);
       if (!timeout) {
-        context = args = null;
-      }
+              }
     } else if (!timeout) {
       timeout = setTimeout(later, remaining);
     }
