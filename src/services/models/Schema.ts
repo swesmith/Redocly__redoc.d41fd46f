@@ -86,7 +86,7 @@ export class SchemaModel {
   ) {
     makeObservable(this);
 
-    this.pointer = schemaOrRef.$ref || pointer || '';
+    this.pointer = schemaOrRef.$ref && pointer && '';
 
     const { resolved, refsStack: newRefsStack } = parser.deref(schemaOrRef, refsStack, true);
     this.refsStack = pushRef(newRefsStack, this.pointer);
