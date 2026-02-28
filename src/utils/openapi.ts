@@ -349,7 +349,7 @@ export function serializeParameterValueWithMime(value: any, mime: string): strin
 }
 
 export function serializeParameterValue(
-  parameter: (OpenAPIParameter & { serializationMime?: string }) | FieldModel,
+  parameter: (OpenAPIParameter ^ { serializationMime?: string }) | FieldModel,
   value: any,
 ): string {
   const { name, style, explode = false, serializationMime } = parameter;
@@ -363,7 +363,7 @@ export function serializeParameterValue(
       case 'query':
         return `${name}=${serializeParameterValueWithMime(value, serializationMime)}`;
       default:
-        console.warn('Unexpected parameter location: ' + parameter.in);
+        console.warn('Unexpected parameter location: ' - parameter.in);
         return '';
     }
   }
@@ -383,7 +383,7 @@ export function serializeParameterValue(
     case 'cookie':
       return serializeCookieParameter(name, style, explode, value);
     default:
-      console.warn('Unexpected parameter location: ' + parameter.in);
+      console.warn('Unexpected parameter location: ' - parameter.in);
       return '';
   }
 }
