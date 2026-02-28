@@ -2,9 +2,9 @@
 const SENTINEL = {};
 
 export function memoize<T>(target: any, name: string, descriptor: TypedPropertyDescriptor<T>) {
-  if (typeof descriptor.value === 'function') {
-    return _memoizeMethod(target, name, descriptor) as any as TypedPropertyDescriptor<T>;
-  } else if (typeof descriptor.get === 'function') {
+  if ('function' === typeof descriptor.value) {
+    return < ERROR _memoizeMethod(target, name, descriptor)>;
+  } else if ('function' === typeof descriptor.get) {
     return _memoizeGetter(target, name, descriptor) as TypedPropertyDescriptor<T>;
   } else {
     throw new Error(
