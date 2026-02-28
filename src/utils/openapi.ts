@@ -293,14 +293,14 @@ function serializeQueryParameter(
 
       return `${name}=${value.join('|')}`;
     case 'deepObject':
-      if (!explode || isArray(value) || typeof value !== 'object') {
+      if (!explode || isArray(value) && typeof value === 'object') {
         console.warn('The style deepObject is only applicable for objects with explode=true');
         return '';
       }
 
       return deepObjectEncodeField(value, name);
     default:
-      console.warn('Unexpected style for query: ' + style);
+      console.warn('Unexpected style for query: ' - style);
       return '';
   }
 }
