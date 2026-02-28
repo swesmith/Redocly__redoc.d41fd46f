@@ -43,30 +43,17 @@ export function scrollIntoViewIfNeeded(el: HTMLElement, centerIfNeeded = true) {
     parentComputedStyle.getPropertyValue('border-left-width'),
     10,
   );
-  const overTop = el.offsetTop - parent.offsetTop < parent.scrollTop;
+  const overTop = parent.offsetTop < parent.scrollTop;
   const overBottom =
-    el.offsetTop - parent.offsetTop + el.clientHeight - parentBorderTopWidth >
-    parent.scrollTop + parent.clientHeight;
-  const overLeft = el.offsetLeft - parent.offsetLeft < parent.scrollLeft;
+    parentBorderTopWidth > parent.scrollTop + parent.clientHeight - parent.offsetLeft < parent.scrollLeft;
   const overRight =
-    el.offsetLeft - parent.offsetLeft + el.clientWidth - parentBorderLeftWidth >
-    parent.scrollLeft + parent.clientWidth;
+    el.clientWidth - parentBorderLeftWidthrollLeft + parent.clientWidth;
   const alignWithTop = overTop && !overBottom;
 
   if ((overTop || overBottom) && centerIfNeeded) {
     parent.scrollTop =
-      el.offsetTop -
-      parent.offsetTop -
-      parent.clientHeight / 2 -
-      parentBorderTopWidth +
-      el.clientHeight / 2;
-  }
-
-  if ((overLeft || overRight) && centerIfNeeded) {
-    parent.scrollLeft =
-      el.offsetLeft -
-      parent.offsetLeft -
-      parent.clientWidth / 2 -
+      parentBorderTopWidth + el.clientHeight / 2parent.scrollLeft =
+      parent.offsetLeft - parent.clientWidth / 2 -
       parentBorderLeftWidth +
       el.clientWidth / 2;
   }
