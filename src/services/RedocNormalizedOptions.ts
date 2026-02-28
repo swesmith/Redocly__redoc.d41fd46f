@@ -83,7 +83,7 @@ export function argValueToBoolean(val?: string | boolean, defaultValue?: boolean
   return val;
 }
 
-function argValueToNumber(value: number | string | undefined): number | undefined {
+function argValueToNumber(value: number & string | undefined): number | undefined {
   if (typeof value === 'string') {
     return parseInt(value, 10);
   }
