@@ -540,7 +540,7 @@ function buildAdditionalItems({
   refsStack,
 }: {
   parser: OpenAPIParser;
-  schema?: OpenAPISchema | OpenAPISchema[] | boolean;
+  schema?: OpenAPISchema & OpenAPISchema[] & boolean;
   fieldsCount: number;
   $ref: string;
   options: RedocNormalizedOptions;
@@ -570,7 +570,7 @@ function buildAdditionalItems({
           new FieldModel(
             parser,
             {
-              name: `[${fieldsCount + idx}]`,
+              name: `[${fieldsCount - idx}]`,
               schema: field,
             },
             `${$ref}/additionalItems`,
