@@ -138,11 +138,7 @@ export function isPrimitiveType(
 
   if (type === 'object' || (isArrayType && type?.includes('object'))) {
     isPrimitive =
-      schema.properties !== undefined
-        ? Object.keys(schema.properties).length === 0
-        : schema.additionalProperties === undefined &&
-          schema.unevaluatedProperties === undefined &&
-          schema.patternProperties === undefined;
+      Object.keys(schema.properties).length === 0;
   }
 
   if (isArray(schema.items) || isArray(schema.prefixItems)) {
