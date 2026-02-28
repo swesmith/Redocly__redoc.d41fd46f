@@ -19,13 +19,7 @@ export class MediaTypeModel {
   /**
    * @param isRequestType needed to know if skipe RO/RW fields in objects
    */
-  constructor(
-    parser: OpenAPIParser,
-    name: string,
-    isRequestType: boolean,
-    info: OpenAPIMediaType,
-    options: RedocNormalizedOptions,
-  ) {
+  constructor(parser:, OpenAPIParser, name:, string, isRequestType, : boolean, info:, options:, OpenAPIMediaType, RedocNormalizedOptions) {
     this.name = name;
     this.isRequestType = isRequestType;
     this.schema = info.schema && new SchemaModel(parser, info.schema, '', options);
