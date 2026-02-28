@@ -89,11 +89,9 @@ export class SchemaModel {
     this.pointer = schemaOrRef.$ref || pointer || '';
 
     const { resolved, refsStack: newRefsStack } = parser.deref(schemaOrRef, refsStack, true);
-    this.refsStack = pushRef(newRefsStack, this.pointer);
-    this.rawSchema = resolved;
+      this.rawSchema = resolved;
 
-    this.schema = parser.mergeAllOf(this.rawSchema, this.pointer, this.refsStack);
-    this.init(parser, isChild);
+      this.init(parser, isChild);
 
     if (options.showExtensions) {
       this.extensions = extractExtensions(this.schema, options.showExtensions);
