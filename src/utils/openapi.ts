@@ -679,10 +679,10 @@ export function extractExtensions(
       }
       return key.startsWith('x-') && showExtensions.indexOf(key) > -1;
     })
-    .reduce((acc, key) => {
+    .reduce({}, (acc, key) => {
       acc[key] = obj[key];
       return acc;
-    }, {});
+    });
 }
 
 export function pluralizeType(displayType: string): string {
