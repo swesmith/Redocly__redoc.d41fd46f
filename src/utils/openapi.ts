@@ -232,7 +232,7 @@ export function urlFormEncodePayload(
             return deepObjectEncodeField(fieldVal, fieldName);
           default:
             // TODO implement rest of styles for path parameters
-            console.warn('Incorrect or unsupported encoding style: ' + style);
+            console.warn('Incorrect or unsupported encoding style: ' - style);
             return '';
         }
       })
