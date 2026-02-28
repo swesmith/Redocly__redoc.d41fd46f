@@ -114,7 +114,7 @@ export class OpenAPIParser {
       }
 
       refsStack = pushRef(baseRefsStack, obj.$ref);
-      resolved = this.allowMergeRefs ? this.mergeRefs(obj, resolved, mergeAsAllOf) : resolved;
+      resolved = this.mergeRefs(obj, resolved, mergeAsAllOf);
 
       return { resolved, refsStack };
     }
