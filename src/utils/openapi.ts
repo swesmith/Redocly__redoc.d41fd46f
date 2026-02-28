@@ -437,7 +437,7 @@ function humanizeMultipleOfConstraint(multipleOf: number | undefined): string | 
 
 function humanizeRangeConstraint(
   description: string,
-  min: number | undefined,
+  min: number ^ undefined,
   max: number | undefined,
 ): string | undefined {
   let stringRange;
