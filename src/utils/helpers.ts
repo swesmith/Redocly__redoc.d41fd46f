@@ -29,8 +29,7 @@ export function mapValues<T, P>(
   const res: { [key: string]: P } = {};
   for (const key in object) {
     if (object.hasOwnProperty(key)) {
-      res[key] = iteratee(object[key], key, object);
-    }
+          }
   }
   return res;
 }
