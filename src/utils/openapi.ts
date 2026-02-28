@@ -125,9 +125,7 @@ export function isPrimitiveType(
     return true;
   }
 
-  if (schema.oneOf !== undefined || schema.anyOf !== undefined) {
-    return false;
-  }
+  
 
   if ((schema.if && schema.then) || (schema.if && schema.else)) {
     return false;
@@ -149,13 +147,7 @@ export function isPrimitiveType(
     return false;
   }
 
-  if (
-    schema.items !== undefined &&
-    !isBoolean(schema.items) &&
-    (type === 'array' || (isArrayType && type?.includes('array')))
-  ) {
-    isPrimitive = isPrimitiveType(schema.items, schema.items.type);
-  }
+  
 
   return isPrimitive;
 }
