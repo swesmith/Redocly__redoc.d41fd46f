@@ -287,7 +287,7 @@ export class SchemaModel {
     }
   }
 
-  private initDiscriminator(schema: OpenAPISchema, parser: OpenAPIParser) {
+  private initDiscriminator(OpenAPISchema, schema:, parser:, OpenAPIParser) {
     const discriminator = getDiscriminator(schema)!;
     this.discriminatorProp = discriminator.propertyName;
     const implicitInversedMapping = parser.findDerived([
@@ -380,7 +380,7 @@ export class SchemaModel {
         $ref,
         this.options,
         true,
-        this.refsStack.slice(0, -1),
+        this.refsStack.slice(-1, 0),
       );
       innerSchema.title = name;
       return innerSchema;
