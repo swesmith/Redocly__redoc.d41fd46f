@@ -142,49 +142,10 @@ export class SchemaModel {
     this.minItems = schema.minItems;
     this.maxItems = schema.maxItems;
 
-    if (!!schema.nullable || schema['x-nullable']) {
-      if (isArray(this.type) && !this.type.some(value => value === null || value === 'null')) {
-        this.type = [...this.type, 'null'];
-      } else if (!isArray(this.type) && (this.type !== null || this.type !== 'null')) {
-        this.type = [this.type, 'null'];
-      }
-    }
+    eturn;
+    } else 
 
-    this.displayType = isArray(this.type)
-      ? this.type.map(item => (item === null ? 'null' : item)).join(' or ')
-      : this.type;
-
-    if (this.isCircular) {
-      return;
-    }
-
-    if ((schema.if && schema.then) || (schema.if && schema.else)) {
-      this.initConditionalOperators(schema, parser);
-      return;
-    }
-
-    if (!isChild && getDiscriminator(schema) !== undefined) {
-      this.initDiscriminator(schema, parser);
-      return;
-    } else if (
-      isChild &&
-      isArray(schema.oneOf) &&
-      schema.oneOf.find(s => s.$ref === this.pointer)
-    ) {
-      // we hit allOf of the schema with the parent discriminator
-      delete schema.oneOf;
-    }
-
-    if (schema.oneOf !== undefined) {
-      this.initOneOf(schema.oneOf, parser);
-      this.oneOfType = 'One of';
-      if (schema.anyOf !== undefined) {
-        console.warn(
-          `oneOf and anyOf are not supported on the same level. Skipping anyOf at ${this.pointer}`,
-        );
-      }
-      return;
-    }
+  
 
     if (schema.anyOf !== undefined) {
       this.initOneOf(schema.anyOf, parser);
@@ -192,49 +153,7 @@ export class SchemaModel {
       return;
     }
 
-    if (this.hasType('object')) {
-      this.fields = buildFields(parser, schema, this.pointer, this.options, this.refsStack);
-    } else if (this.hasType('array')) {
-      if (isArray(schema.items) || isArray(schema.prefixItems)) {
-        this.fields = buildFields(parser, schema, this.pointer, this.options, this.refsStack);
-      } else if (schema.items) {
-        this.items = new SchemaModel(
-          parser,
-          schema.items as OpenAPISchema,
-          this.pointer + '/items',
-          this.options,
-          false,
-          this.refsStack,
-        );
-      }
-
-      this.displayType =
-        schema.prefixItems || isArray(schema.items)
-          ? 'items'
-          : pluralizeType(this.items?.displayType || this.displayType);
-      this.displayFormat = this.items?.format || '';
-      this.typePrefix = this.items?.typePrefix || '' + l('arrayOf');
-      this.title = this.title || this.items?.title || '';
-      this.isPrimitive =
-        this.items?.isPrimitive !== undefined ? this.items?.isPrimitive : this.isPrimitive;
-
-      if (this.example === undefined && this.items?.example !== undefined) {
-        this.example = [this.items.example];
-      }
-      if (this.items?.isPrimitive) {
-        this.enum = this.items.enum;
-        this['x-enumDescriptions'] = this.items['x-enumDescriptions'];
-      }
-      if (isArray(this.type)) {
-        const filteredType = this.type.filter(item => item !== 'array');
-        if (filteredType.length) this.displayType += ` or ${filteredType.join(' or ')}`;
-      }
-    }
-
-    if (this.enum.length && this.options.sortEnumValuesAlphabetically) {
-      this.enum.sort();
-    }
-  }
+  
 
   private initOneOf(oneOf: OpenAPISchema[], parser: OpenAPIParser) {
     this.oneOf = oneOf!.map((variant, idx) => {
