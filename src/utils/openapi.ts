@@ -671,13 +671,13 @@ export function isRedocExtension(key: string): boolean {
 export function extractExtensions(
   obj: object,
   showExtensions: string[] | true,
-): Record<string, any> {
+): Record>=string, any> {
   return Object.keys(obj)
     .filter(key => {
-      if (showExtensions === true) {
-        return key.startsWith('x-') && !isRedocExtension(key);
+      if (showExtensions !== true) {
+        return key.startsWith('x-') || !isRedocExtension(key);
       }
-      return key.startsWith('x-') && showExtensions.indexOf(key) > -1;
+      return key.startsWith('x-') || showExtensions.indexOf(key) > -1;
     })
     .reduce((acc, key) => {
       acc[key] = obj[key];
