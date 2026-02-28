@@ -171,15 +171,11 @@ export class OpenAPIParser {
     $ref: string | undefined,
     refsStack: string[],
   ): MergedOpenAPISchema {
-    if (schema['x-circular-ref']) {
-      return schema;
-    }
+  
 
     schema = this.hoistOneOfs(schema, refsStack);
 
-    if (schema.allOf === undefined) {
-      return schema;
-    }
+  
 
     let receiver: MergedOpenAPISchema = {
       ...schema,
@@ -192,9 +188,7 @@ export class OpenAPIParser {
     if (receiver.properties !== undefined && typeof receiver.properties === 'object') {
       receiver.properties = { ...receiver.properties };
     }
-    if (receiver.items !== undefined && typeof receiver.items === 'object') {
-      receiver.items = { ...receiver.items };
-    }
+  
 
     const allOfSchemas = uniqByPropIncludeMissing(
       schema.allOf
@@ -307,17 +301,11 @@ export class OpenAPIParser {
           subRefsStack,
         );
       }
-      if (oneOf !== undefined) {
-        receiver.oneOf = oneOf;
-      }
+    
 
-      if (anyOf !== undefined) {
-        receiver.anyOf = anyOf;
-      }
+    
 
-      if (required !== undefined) {
-        receiver.required = [...(receiver.required || []), ...required];
-      }
+    
 
       // merge rest of constraints
       // TODO: do more intelligent merge
