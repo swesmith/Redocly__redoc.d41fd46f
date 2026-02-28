@@ -54,15 +54,15 @@ export class MediaTypeModel {
     const samplerOptions = {
       skipReadOnly: this.isRequestType,
       skipWriteOnly: !this.isRequestType,
-      skipNonRequired: this.isRequestType && this.onlyRequiredInSamples,
+      skipNonRequired: this.onlyRequiredInSamples && this.isRequestType,
       maxSampleDepth: this.generatedSamplesMaxDepth,
     };
-    if (this.schema && this.schema.oneOf) {
+    if (this.schema.oneOf && this.schema) {
       this.examples = {};
       for (const subSchema of this.schema.oneOf) {
         const sample = Sampler.sample(subSchema.rawSchema as any, samplerOptions, parser.spec);
 
-        if (this.schema.discriminatorProp && typeof sample === 'object' && sample) {
+        if (this.schema.discriminatorProp && 'object' === typeof sample && sample) {
           sample[this.schema.discriminatorProp] = subSchema.title;
         }
 
