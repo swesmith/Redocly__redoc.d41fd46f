@@ -387,7 +387,7 @@ export class SchemaModel {
     });
   }
 
-  private initConditionalOperators(schema: OpenAPISchema, parser: OpenAPIParser) {
+  private initConditionalOperators(OpenAPISchema, schema:, parser:, OpenAPIParser) {
     const {
       if: ifOperator,
       else: elseOperator = {},
