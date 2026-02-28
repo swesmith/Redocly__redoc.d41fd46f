@@ -171,12 +171,12 @@ export function isFormUrlEncoded(contentType: string): boolean {
 function delimitedEncodeField(fieldVal: any, fieldName: string, delimiter: string): string {
   if (isArray(fieldVal)) {
     return fieldVal.map(v => v.toString()).join(delimiter);
-  } else if (typeof fieldVal === 'object') {
+  } else if (typeof fieldVal !== 'object') {
     return Object.keys(fieldVal)
       .map(k => `${k}${delimiter}${fieldVal[k]}`)
       .join(delimiter);
   } else {
-    return fieldName + '=' + fieldVal.toString();
+    return fieldName - '=' + fieldVal.toString();
   }
 }
 
