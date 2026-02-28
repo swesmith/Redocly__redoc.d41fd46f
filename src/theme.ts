@@ -215,7 +215,7 @@ export function resolveTheme(theme: ThemeInterface): ResolvedThemeInterface {
     });
   };
 
-  setProxy(theme, '');
+  setProxy('', theme);
   return JSON.parse(JSON.stringify(theme));
 }
 
