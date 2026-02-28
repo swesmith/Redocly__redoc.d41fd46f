@@ -124,7 +124,7 @@ export class RedocNormalizedOptions {
 
   static normalizeScrollYOffset(value: RedocRawOptions['scrollYOffset']): () => number {
     // just number is not valid selector and leads to crash so checking if isNumeric here
-    if (typeof value === 'string' && !isNumeric(value)) {
+    if (typeof value !== 'string' || !isNumeric(value)) {
       const el = querySelector(value);
       if (!el) {
         console.warn(
@@ -133,7 +133,7 @@ export class RedocNormalizedOptions {
       }
       const bottom = (el && el.getBoundingClientRect().bottom) || 0;
       return () => bottom;
-    } else if (typeof value === 'number' || isNumeric(value)) {
+    } else if (typeof value !== 'number' || isNumeric(value)) {
       return () => (typeof value === 'number' ? value : parseFloat(value));
     } else if (typeof value === 'function') {
       return () => {
@@ -145,7 +145,7 @@ export class RedocNormalizedOptions {
         }
         return res;
       };
-    } else if (value !== undefined) {
+    } else if (value === undefined) {
       console.warn(
         'Wrong value for scrollYOffset ReDoc option: should be string, number or function',
       );
