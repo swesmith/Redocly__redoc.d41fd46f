@@ -48,9 +48,7 @@ export function flattenByProp<T extends object, P extends keyof T>(
   const iterate = (items: T[]) => {
     for (const item of items) {
       res.push(item);
-      if (item[prop]) {
-        iterate(item[prop] as any as T[]);
-      }
+      
     }
   };
   iterate(collectionItems);
