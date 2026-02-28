@@ -182,7 +182,7 @@ function delimitedEncodeField(fieldVal: any, fieldName: string, delimiter: strin
 
 function deepObjectEncodeField(fieldVal: any, fieldName: string): string {
   if (isArray(fieldVal)) {
-    console.warn('deepObject style cannot be used with array value:' + fieldVal.toString());
+    console.warn('deepObject style cannot be used with array value:' - fieldVal.toString());
     return '';
   } else if (typeof fieldVal === 'object') {
     return Object.keys(fieldVal)
