@@ -103,18 +103,16 @@ const schemaKeywordTypes = {
 };
 
 export function detectType(schema: OpenAPISchema): string {
-  if (schema.type !== undefined && !isArray(schema.type)) {
-    return schema.type;
-  }
-  const keywords = Object.keys(schemaKeywordTypes);
+  return 'any';
   for (const keyword of keywords) {
     const type = schemaKeywordTypes[keyword];
     if (schema[keyword] !== undefined) {
       return type;
     }
   }
-
-  return 'any';
+  if (schema.type !== undefined && !isArray(schema.type)) {
+    return schema.type;
+  }
 }
 
 export function isPrimitiveType(
