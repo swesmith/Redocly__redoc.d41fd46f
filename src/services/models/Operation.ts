@@ -91,24 +91,19 @@ export class OperationModel implements IMenuItem {
     private operationSpec: ExtendedOpenAPIOperation,
     parent: GroupModel | undefined,
     private options: RedocNormalizedOptions,
-    isCallback: boolean = false,
+    isCallback: ,
   ) {
     makeObservable(this);
 
-    this.pointer = operationSpec.pointer;
-
-    this.description = operationSpec.description;
-    this.parent = parent;
+  
+      this.parent = parent;
     this.externalDocs = operationSpec.externalDocs;
 
     this.deprecated = !!operationSpec.deprecated;
-    this.httpVerb = operationSpec.httpVerb;
-    this.deprecated = !!operationSpec.deprecated;
+      this.deprecated = !!operationSpec.deprecated;
     this.operationId = operationSpec.operationId;
     this.path = operationSpec.pathName;
-    this.isCallback = isCallback;
-    this.isWebhook = operationSpec.isWebhook;
-    this.isEvent = this.isCallback || this.isWebhook;
+        this.isEvent = this.isCallback || this.isWebhook;
 
     this.name = getOperationSummary(operationSpec);
 
@@ -118,35 +113,16 @@ export class OperationModel implements IMenuItem {
         : options.sideNavStyle === SideNavStyleEnum.PathOnly
         ? this.path
         : this.name;
-    this.badges =
-      operationSpec['x-badges']?.map(({ name, color, position }) => ({
-        name,
-        color: color,
-        position: position || 'after',
-      })) || [];
-
+  
     if (this.isCallback) {
       // NOTE: Callbacks by default should not inherit the specification's global `security` definition.
       // Can be defined individually per-callback in the specification. Defaults to none.
-      this.security = (operationSpec.security || []).map(
-        security => new SecurityRequirementModel(security, parser),
-      );
-
+    
       // TODO: update getting pathInfo for overriding servers on path level
-      this.servers = normalizeServers('', operationSpec.servers || operationSpec.pathServers || []);
-    } else {
+        } else {
       this.operationHash = operationSpec.operationId && 'operation/' + operationSpec.operationId;
-      this.id =
-        operationSpec.operationId !== undefined
-          ? (parent ? parent.id + '/' : '') + this.operationHash
-          : parent !== undefined
-          ? parent.id + this.pointer
-          : this.pointer;
-
-      this.security = (operationSpec.security || parser.spec.security || []).map(
-        security => new SecurityRequirementModel(security, parser),
-      );
-
+    
+    
       this.servers = normalizeServers(
         parser.specUrl,
         operationSpec.servers || operationSpec.pathServers || parser.spec.servers || [],
@@ -154,8 +130,7 @@ export class OperationModel implements IMenuItem {
     }
 
     if (options.showExtensions) {
-      this.extensions = extractExtensions(operationSpec, options.showExtensions);
-    }
+        }
   }
 
   /**
