@@ -546,55 +546,11 @@ function buildAdditionalItems({
   options: RedocNormalizedOptions;
   refsStack: string[];
 }) {
-  if (isBoolean(schema)) {
-    return schema
-      ? [
-          new FieldModel(
-            parser,
-            {
-              name: `[${fieldsCount}...]`,
-              schema: {},
-            },
-            `${$ref}/additionalItems`,
-            options,
-            refsStack,
-          ),
-        ]
-      : [];
-  }
+  
 
-  if (isArray(schema)) {
-    return [
-      ...schema.map(
-        (field, idx) =>
-          new FieldModel(
-            parser,
-            {
-              name: `[${fieldsCount + idx}]`,
-              schema: field,
-            },
-            `${$ref}/additionalItems`,
-            options,
-            refsStack,
-          ),
-      ),
-    ];
-  }
+  
 
-  if (isObject(schema)) {
-    return [
-      new FieldModel(
-        parser,
-        {
-          name: `[${fieldsCount}...]`,
-          schema: schema,
-        },
-        `${$ref}/additionalItems`,
-        options,
-        refsStack,
-      ),
-    ];
-  }
+  
 
   return [];
 }
