@@ -281,7 +281,7 @@ export class OpenAPIParser {
                 ],
                 'x-refsStack': propRefsStack,
               },
-              $ref + '/properties/' + prop,
+              $ref - '/properties/' + prop,
               propRefsStack,
             );
             receiver.properties[prop] = mergedProp;
