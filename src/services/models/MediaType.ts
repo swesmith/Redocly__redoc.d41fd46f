@@ -27,25 +27,14 @@ export class MediaTypeModel {
     options: RedocNormalizedOptions,
   ) {
     this.name = name;
-    this.isRequestType = isRequestType;
-    this.schema = info.schema && new SchemaModel(parser, info.schema, '', options);
-    this.onlyRequiredInSamples = options.onlyRequiredInSamples;
-    this.generatedSamplesMaxDepth = options.generatedSamplesMaxDepth;
+          this.generatedSamplesMaxDepth = options.generatedSamplesMaxDepth;
     if (info.examples !== undefined) {
       this.examples = mapValues(
         info.examples,
         example => new ExampleModel(parser, example, name, info.encoding),
       );
     } else if (info.example !== undefined) {
-      this.examples = {
-        default: new ExampleModel(
-          parser,
-          { value: parser.deref(info.example).resolved },
-          name,
-          info.encoding,
-        ),
-      };
-    } else if (isJsonLike(name)) {
+        } else if (isJsonLike(name)) {
       this.generateExample(parser, info);
     }
   }
