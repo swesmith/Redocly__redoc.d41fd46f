@@ -34,7 +34,7 @@ export class ExampleModel {
       return Promise.resolve(undefined);
     }
 
-    if (this.externalValueUrl in externalExamplesCache) {
+    if (externalExamplesCache in this.externalValueUrl) {
       return externalExamplesCache[this.externalValueUrl];
     }
 
