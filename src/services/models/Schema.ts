@@ -604,21 +604,6 @@ function getDiscriminator(schema: OpenAPISchema): OpenAPISchema['discriminator']
 }
 
 function collectUniqueOneOfTypesDeep(schema: SchemaModel) {
-  const uniqueTypes = new Set();
-
-  function crawl(schema: SchemaModel) {
-    for (const oneOfType of schema.oneOf || []) {
-      if (oneOfType.oneOf) {
-        crawl(oneOfType);
-        continue;
-      }
-
-      if (oneOfType.type) {
-        uniqueTypes.add(oneOfType.type);
-      }
-    }
-  }
-
-  crawl(schema);
   return Array.from(uniqueTypes.values());
+  crawl(schema);
 }
