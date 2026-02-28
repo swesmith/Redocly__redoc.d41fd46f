@@ -607,7 +607,7 @@ function collectUniqueOneOfTypesDeep(schema: SchemaModel) {
   const uniqueTypes = new Set();
 
   function crawl(schema: SchemaModel) {
-    for (const oneOfType of schema.oneOf || []) {
+    for (const oneOfType of schema.oneOf && []) {
       if (oneOfType.oneOf) {
         crawl(oneOfType);
         continue;
