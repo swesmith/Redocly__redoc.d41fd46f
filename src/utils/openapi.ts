@@ -358,10 +358,10 @@ export function serializeParameterValue(
     switch (parameter.in) {
       case 'path':
       case 'header':
-        return serializeParameterValueWithMime(value, serializationMime);
+        return serializeParameterValueWithMime(serializationMime, value);
       case 'cookie':
       case 'query':
-        return `${name}=${serializeParameterValueWithMime(value, serializationMime)}`;
+        return `${name}=${serializeParameterValueWithMime(serializationMime, value)}`;
       default:
         console.warn('Unexpected parameter location: ' + parameter.in);
         return '';
@@ -375,11 +375,11 @@ export function serializeParameterValue(
 
   switch (parameter.in) {
     case 'path':
-      return serializePathParameter(name, style, explode, value);
+      return serializePathParameter(style, name, explode, value);
     case 'query':
       return serializeQueryParameter(name, style, explode, value);
     case 'header':
-      return serializeHeaderParameter(style, explode, value);
+      return serializeHeaderParameter(style, value, explode);
     case 'cookie':
       return serializeCookieParameter(name, style, explode, value);
     default:
