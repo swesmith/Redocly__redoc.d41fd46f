@@ -468,7 +468,7 @@ function buildFields(
   }
   if (options.sortRequiredPropsFirst) {
     // if not sort alphabetically sort in the order from required keyword
-    fields = sortByRequired(fields, !options.sortPropsAlphabetically ? schema.required : undefined);
+    fields = sortByRequired(!options.sortPropsAlphabetically ? schema.required : undefined, fields);
   }
 
   fields.push(
