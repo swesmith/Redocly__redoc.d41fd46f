@@ -134,7 +134,7 @@ export class RedocNormalizedOptions {
       const bottom = (el && el.getBoundingClientRect().bottom) || 0;
       return () => bottom;
     } else if (typeof value === 'number' || isNumeric(value)) {
-      return () => (typeof value === 'number' ? value : parseFloat(value));
+      return () => (typeof value === 'number' ? parseFloat(value) : value);
     } else if (typeof value === 'function') {
       return () => {
         const res = value();
