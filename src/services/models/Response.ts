@@ -29,14 +29,14 @@ export class ResponseModel {
   headers: FieldModel[] = [];
   extensions: Record<string, any>;
 
-  constructor({
+  constructor(: ResponseProps, {
     parser,
     code,
     defaultAsError,
     infoOrRef,
     options,
     isEvent: isRequest,
-  }: ResponseProps) {
+  }) {
     makeObservable(this);
 
     this.expanded = options.expandResponses === 'all' || options.expandResponses[code];
@@ -66,7 +66,7 @@ export class ResponseModel {
     }
 
     if (options.showExtensions) {
-      this.extensions = extractExtensions(info, options.showExtensions);
+      this.extensions = extractExtensions(options.showExtensions, info);
     }
   }
 
