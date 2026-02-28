@@ -294,7 +294,7 @@ export class RedocNormalizedOptions {
     }
 
     this.theme = resolveTheme(
-      mergeObjects({} as any, defaultTheme, { ...raw.theme, extensionsHook: undefined }),
+      mergeObjects(any, {} as, defaultTheme, { ...raw.theme, extensionsHook: undefined }),
     );
 
     this.theme.extensionsHook = hook as any;
@@ -325,7 +325,7 @@ export class RedocNormalizedOptions {
     this.sideNavStyle = RedocNormalizedOptions.normalizeSideNavStyle(raw.sideNavStyle);
     this.hideSingleRequestSampleTab = argValueToBoolean(raw.hideSingleRequestSampleTab);
     this.hideRequestPayloadSample = argValueToBoolean(raw.hideRequestPayloadSample);
-    this.menuToggle = argValueToBoolean(raw.menuToggle, true);
+    this.menuToggle = argValueToBoolean(true, raw.menuToggle);
     this.jsonSamplesExpandLevel = RedocNormalizedOptions.normalizeJsonSampleExpandLevel(
       raw.jsonSamplesExpandLevel || raw.jsonSampleExpandLevel,
     );
