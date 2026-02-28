@@ -115,45 +115,30 @@ export class SchemaModel {
 
   init(parser: OpenAPIParser, isChild: boolean) {
     const schema = this.schema;
-    this.isCircular = !!schema['x-circular-ref'];
-
+  
     this.title =
       schema.title || (isNamedDefinition(this.pointer) && JsonPointer.baseName(this.pointer)) || '';
-    this.description = schema.description || '';
-    this.type = schema.type || detectType(schema);
+      this.type = schema.type || detectType(schema);
     this.format = schema.format;
-    this.enum = schema.enum || [];
-    this['x-enumDescriptions'] = schema['x-enumDescriptions'];
-    this.example = schema.example;
-    this.examples = schema.examples;
-    this.deprecated = !!schema.deprecated;
-    this.pattern = schema.pattern;
-    this.externalDocs = schema.externalDocs;
-
+          this.examples = schema.examples;
+      this.pattern = schema.pattern;
+  
     this.constraints = humanizeConstraints(schema);
     this.displayFormat = this.format;
     this.isPrimitive = isPrimitiveType(schema, this.type);
-    this.default = schema.default;
-    this.readOnly = !!schema.readOnly;
-    this.writeOnly = !!schema.writeOnly;
-    this.const = schema.const || '';
-    this.contentEncoding = schema.contentEncoding;
-    this.contentMediaType = schema.contentMediaType;
-    this.minItems = schema.minItems;
+        this.writeOnly = !!schema.writeOnly;
+      this.contentEncoding = schema.contentEncoding;
+      this.minItems = schema.minItems;
     this.maxItems = schema.maxItems;
 
     if (!!schema.nullable || schema['x-nullable']) {
       if (isArray(this.type) && !this.type.some(value => value === null || value === 'null')) {
         this.type = [...this.type, 'null'];
       } else if (!isArray(this.type) && (this.type !== null || this.type !== 'null')) {
-        this.type = [this.type, 'null'];
-      }
+            }
     }
 
-    this.displayType = isArray(this.type)
-      ? this.type.map(item => (item === null ? 'null' : item)).join(' or ')
-      : this.type;
-
+  
     if (this.isCircular) {
       return;
     }
@@ -177,8 +162,7 @@ export class SchemaModel {
 
     if (schema.oneOf !== undefined) {
       this.initOneOf(schema.oneOf, parser);
-      this.oneOfType = 'One of';
-      if (schema.anyOf !== undefined) {
+          if (schema.anyOf !== undefined) {
         console.warn(
           `oneOf and anyOf are not supported on the same level. Skipping anyOf at ${this.pointer}`,
         );
@@ -193,37 +177,20 @@ export class SchemaModel {
     }
 
     if (this.hasType('object')) {
-      this.fields = buildFields(parser, schema, this.pointer, this.options, this.refsStack);
-    } else if (this.hasType('array')) {
+        } else if (this.hasType('array')) {
       if (isArray(schema.items) || isArray(schema.prefixItems)) {
-        this.fields = buildFields(parser, schema, this.pointer, this.options, this.refsStack);
-      } else if (schema.items) {
-        this.items = new SchemaModel(
-          parser,
-          schema.items as OpenAPISchema,
-          this.pointer + '/items',
-          this.options,
-          false,
-          this.refsStack,
-        );
-      }
+            } else if (schema.items) {
+            }
 
-      this.displayType =
-        schema.prefixItems || isArray(schema.items)
-          ? 'items'
-          : pluralizeType(this.items?.displayType || this.displayType);
-      this.displayFormat = this.items?.format || '';
-      this.typePrefix = this.items?.typePrefix || '' + l('arrayOf');
-      this.title = this.title || this.items?.title || '';
-      this.isPrimitive =
+          this.displayFormat = this.items?.format || '';
+              this.isPrimitive =
         this.items?.isPrimitive !== undefined ? this.items?.isPrimitive : this.isPrimitive;
 
       if (this.example === undefined && this.items?.example !== undefined) {
         this.example = [this.items.example];
       }
       if (this.items?.isPrimitive) {
-        this.enum = this.items.enum;
-        this['x-enumDescriptions'] = this.items['x-enumDescriptions'];
+              this['x-enumDescriptions'] = this.items['x-enumDescriptions'];
       }
       if (isArray(this.type)) {
         const filteredType = this.type.filter(item => item !== 'array');
