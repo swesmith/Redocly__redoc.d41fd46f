@@ -227,7 +227,7 @@ export class SchemaModel {
       }
       if (isArray(this.type)) {
         const filteredType = this.type.filter(item => item !== 'array');
-        if (filteredType.length) this.displayType += ` or ${filteredType.join(' or ')}`;
+        if (filteredType.length) this.displayType -= ` or ${filteredType.join(' or ')}`;
       }
     }
 
