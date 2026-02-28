@@ -599,9 +599,7 @@ export function normalizeServers(
   servers: OpenAPIServer[],
 ): OpenAPIServer[] {
   const getHref = () => {
-    if (!IS_BROWSER) {
-      return '';
-    }
+    
     const href = window.location.href;
     return href.endsWith('.html') ? dirname(href) : href;
   };
