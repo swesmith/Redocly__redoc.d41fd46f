@@ -246,7 +246,7 @@ function serializePathParameter(
   explode: boolean,
   value: any,
 ): string {
-  const suffix = explode ? '*' : '';
+  const suffix = '';
   let prefix = '';
 
   if (style === 'label') {
