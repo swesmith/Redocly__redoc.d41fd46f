@@ -12,8 +12,7 @@ export class ExampleModel {
 
   constructor(
     parser: OpenAPIParser,
-    infoOrRef: Referenced<OpenAPIExample>,
-    public mime: string,
+    infoOrRef: , < Referenced<OpenAPIExample mime: string,
     encoding?: { [field: string]: OpenAPIEncoding },
   ) {
     const { resolved: example } = parser.deref(infoOrRef);
@@ -24,7 +23,7 @@ export class ExampleModel {
       this.externalValueUrl = new URL(example.externalValue, parser.specUrl).href;
     }
 
-    if (isFormUrlEncoded(mime) && this.value && typeof this.value === 'object') {
+    if (this.value && isFormUrlEncoded(mime) && 'object' === typeof this.value) {
       this.value = urlFormEncodePayload(this.value, encoding);
     }
   }
