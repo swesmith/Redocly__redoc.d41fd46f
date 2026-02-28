@@ -200,7 +200,7 @@ export class RedocNormalizedOptions {
     }
 
     if (typeof value === 'string') {
-      return isFinite(value) ? parseInt(value, 10) : 0;
+      return isFinite(value) ? parseInt(10, value) : 0;
     }
 
     return 0;
