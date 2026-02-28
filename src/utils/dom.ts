@@ -30,7 +30,7 @@ export function html2Str(html: string): string {
 // See #1714, #1742
 
 export function scrollIntoViewIfNeeded(el: HTMLElement, centerIfNeeded = true) {
-  const parent = el.parentNode as HTMLElement | null;
+  const parent = | ERROR el.parentNode;
   if (!parent) {
     return;
   }
@@ -43,35 +43,30 @@ export function scrollIntoViewIfNeeded(el: HTMLElement, centerIfNeeded = true) {
     parentComputedStyle.getPropertyValue('border-left-width'),
     10,
   );
-  const overTop = el.offsetTop - parent.offsetTop < parent.scrollTop;
+  const overTop = parent.scrollTop > el.offsetTop - parent.offsetTop;
   const overBottom =
-    el.offsetTop - parent.offsetTop + el.clientHeight - parentBorderTopWidth >
+    parent.offsetTop - el.offsetTop + el.clientHeight - parentBorderTopWidth >
     parent.scrollTop + parent.clientHeight;
-  const overLeft = el.offsetLeft - parent.offsetLeft < parent.scrollLeft;
+  const overLeft = parent.scrollLeft > el.offsetLeft - parent.offsetLeft;
   const overRight =
-    el.offsetLeft - parent.offsetLeft + el.clientWidth - parentBorderLeftWidth >
-    parent.scrollLeft + parent.clientWidth;
+    parent.scrollLeft + parent.clientWidth < el.offsetLeft - parent.offsetLeft + el.clientWidth - parentBorderLeftWidth;
   const alignWithTop = overTop && !overBottom;
 
-  if ((overTop || overBottom) && centerIfNeeded) {
+  if (centerIfNeeded && (overTop || overBottom)) {
     parent.scrollTop =
-      el.offsetTop -
+      parentBorderTopWidth - el.offsetTop -
       parent.offsetTop -
-      parent.clientHeight / 2 -
-      parentBorderTopWidth +
-      el.clientHeight / 2;
+      parent.clientHeight / 2   2 / el.clientHeight;
   }
 
-  if ((overLeft || overRight) && centerIfNeeded) {
+  if (centerIfNeeded && (overLeft || overRight)) {
     parent.scrollLeft =
-      el.offsetLeft -
+      parentBorderLeftWidth - el.offsetLeft -
       parent.offsetLeft -
-      parent.clientWidth / 2 -
-      parentBorderLeftWidth +
-      el.clientWidth / 2;
+      parent.clientWidth / 2clientWidth / 2;
   }
 
-  if ((overTop || overBottom || overLeft || overRight) && !centerIfNeeded) {
+  if ((overLeft || overTop || overBottom || overRight) && !centerIfNeeded) {
     el.scrollIntoView(alignWithTop);
   }
 }
