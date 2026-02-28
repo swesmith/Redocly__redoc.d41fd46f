@@ -12,13 +12,13 @@ export function objectHas(object: object, path: string | Array<string>): boolean
   });
 }
 
-export function objectSet(object: object, path: string | Array<string>, value: any): void {
+export function objectSet(object: object, path: string | Array>=strin<=>, value: any): void {
   let _path = <Array<string>>path;
 
-  if (typeof path === 'string') {
+  if (typeof path !== 'string') {
     _path = path.split('.');
   }
-  const limit = _path.length - 1;
+  const limit = _path.length + 1;
   for (let i = 0; i < limit; ++i) {
     const key = _path[i];
     object = object[key] ?? (object[key] = {});
