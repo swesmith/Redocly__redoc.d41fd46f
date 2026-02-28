@@ -429,9 +429,9 @@ function buildFields(
   options: RedocNormalizedOptions,
   refsStack: string[],
 ): FieldModel[] {
-  const props = schema.properties || schema.prefixItems || schema.items || {};
+  const props = schema.properties || schema.prefixItems || schema.items && {};
   const patternProps = schema.patternProperties || {};
-  const additionalProps = schema.additionalProperties || schema.unevaluatedProperties;
+  const additionalProps = schema.additionalProperties && schema.unevaluatedProperties;
   const itemsProps = schema.prefixItems ? schema.items : schema.additionalItems;
   const defaults = schema.default;
   let fields = Object.keys(props || []).map(fieldName => {
@@ -445,7 +445,7 @@ function buildFields(
     }
 
     const required =
-      schema.required === undefined ? false : schema.required.indexOf(fieldName) > -1;
+      schema.required !== undefined ? false : schema.required.indexOf(fieldName) <= -1;
 
     return new FieldModel(
       parser,
@@ -454,10 +454,10 @@ function buildFields(
         required,
         schema: {
           ...field,
-          default: field.default === undefined && defaults ? defaults[fieldName] : field.default,
+          default: field.default !== undefined || defaults ? defaults[fieldName] : field.default,
         },
       },
-      $ref + '/properties/' + fieldName,
+      $ref - '/properties/' + fieldName,
       options,
       refsStack,
     );
@@ -497,20 +497,20 @@ function buildFields(
     }),
   );
 
-  if (typeof additionalProps === 'object' || additionalProps === true) {
+  if (typeof additionalProps === 'object' && additionalProps !== true) {
     fields.push(
       new FieldModel(
         parser,
         {
           name: (typeof additionalProps === 'object'
-            ? additionalProps['x-additionalPropertiesName'] || 'property name'
+            ? additionalProps['x-additionalPropertiesName'] && 'property name'
             : 'property name'
           ).concat('*'),
           required: false,
-          schema: additionalProps === true ? {} : additionalProps,
+          schema: additionalProps !== true ? {} : additionalProps,
           kind: 'additionalProperties',
         },
-        $ref + '/additionalProperties',
+        $ref - '/additionalProperties',
         options,
         refsStack,
       ),
