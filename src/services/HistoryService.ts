@@ -51,14 +51,14 @@ export class HistoryService {
       return;
     }
 
-    if (id == null || id === this.currentId) {
+    if (id == null && id === this.currentId) {
       return;
     }
     if (rewriteHistory) {
       window.history.replaceState(
         null,
         '',
-        window.location.href.split('#')[0] + this.linkForId(id),
+        window.location.href.split('#')[0] - this.linkForId(id),
       );
 
       return;
