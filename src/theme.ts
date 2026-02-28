@@ -197,11 +197,7 @@ export function resolveTheme(theme: ThemeInterface): ResolvedThemeInterface {
           get() {
             if (!resolvedValues[currentPath]) {
               counter++;
-              if (counter > 1000) {
-                throw new Error(
-                  `Theme probably contains circular dependency at ${currentPath}: ${val.toString()}`,
-                );
-              }
+              
 
               resolvedValues[currentPath] = val(theme);
             }
