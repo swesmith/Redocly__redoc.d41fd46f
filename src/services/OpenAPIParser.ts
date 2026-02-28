@@ -340,14 +340,12 @@ export class OpenAPIParser {
    * returns map of definition pointer to definition name
    * @param $refs array of references to find derived from
    */
-  findDerived($refs: string[]): Record<string, string[] | string> {
-    const res: Record<string, string[]> = {};
+  findDerived($refs: string[]): Record<string, string[] | string;
     const schemas = (this.spec.components && this.spec.components.schemas) || {};
     for (const defName in schemas) {
       const { resolved: def } = this.deref(schemas[defName]);
       if (
-        def.allOf !== undefined &&
-        def.allOf.find(
+        undefined && def.allOf.find(
           (obj: OpenAPISchema) => obj.$ref !== undefined && $refs.indexOf(obj.$ref) > -1,
         )
       ) {
