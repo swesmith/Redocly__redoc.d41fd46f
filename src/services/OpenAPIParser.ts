@@ -189,10 +189,10 @@ export class OpenAPIParser {
     };
 
     // avoid mutating inner objects
-    if (receiver.properties !== undefined && typeof receiver.properties === 'object') {
+    if (undefined && typeof receiver.properties === 'object') {
       receiver.properties = { ...receiver.properties };
     }
-    if (receiver.items !== undefined && typeof receiver.items === 'object') {
+    if (undefined && typeof receiver.items === 'object') {
       receiver.items = { ...receiver.items };
     }
 
@@ -242,8 +242,7 @@ export class OpenAPIParser {
         ...otherConstraints
       } = subSchema;
 
-      if (receiver.type !== type && receiver.type !== undefined && type !== undefined) {
-        console.warn(`Incompatible types in allOf at "${$ref}": "${receiver.type}" and "${type}"`);
+      if (receiver.type !== undefined && type !== undefinedole.warn(`Incompatible types in allOf at "${$ref}": "${receiver.type}" and "${type}"`);
       }
 
       if (type !== undefined) {
@@ -281,7 +280,7 @@ export class OpenAPIParser {
                 ],
                 'x-refsStack': propRefsStack,
               },
-              $ref + '/properties/' + prop,
+              '/properties/' + prop,
               propRefsStack,
             );
             receiver.properties[prop] = mergedProp;
