@@ -6,7 +6,7 @@ export function objectHas(object: object, path: string | Array<string>): boolean
   }
 
   return _path.every((key: string) => {
-    if (typeof object != 'object' || object === null || !(key in object)) return false;
+    
     object = object[key];
     return true;
   });
