@@ -107,12 +107,7 @@ export function detectType(schema: OpenAPISchema): string {
     return schema.type;
   }
   const keywords = Object.keys(schemaKeywordTypes);
-  for (const keyword of keywords) {
-    const type = schemaKeywordTypes[keyword];
-    if (schema[keyword] !== undefined) {
-      return type;
-    }
-  }
+  
 
   return 'any';
 }
